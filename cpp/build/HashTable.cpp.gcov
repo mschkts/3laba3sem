@@ -1,0 +1,283 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/src/HashTable.cpp
+        -:    0:Graph:CMakeFiles/tests.dir/src/HashTable.cpp.gcno
+        -:    0:Data:CMakeFiles/tests.dir/src/HashTable.cpp.gcda
+        -:    0:Runs:1
+        -:    0:Programs:1
+        -:    1:#include "HashTable.h"
+        -:    2:#include <stdexcept>
+        -:    3:
+function _ZN9HashTableC2Ei called 5 returned 100% blocks executed 100%
+function _ZN9HashTableC1Ei called 5 returned 100% blocks executed 100%
+       10:    4:HashTable::HashTable(int initial_capacity) : capacity(initial_capacity), count(0) {
+        5:    5:    table = new HashNode*[capacity];
+       71:    6:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 66
+branch  1 taken 5
+       66:    7:        table[i] = nullptr;
+       66:    8:    }
+       10:    9:}
+        -:   10:
+function _ZN9HashTableD2Ev called 5 returned 100% blocks executed 80%
+function _ZN9HashTableD1Ev called 5 returned 100% blocks executed 100%
+       10:   11:HashTable::~HashTable() {
+        5:   12:    clear();
+branch  0 taken 5
+branch  1 taken 0
+        5:   13:    delete[] table;
+branch  0 taken 0
+branch  1 taken 5
+       10:   14:}
+        -:   15:
+function _ZNK9HashTable13hash_functionERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 29 returned 100% blocks executed 100%
+       29:   16:int HashTable::hash_function(const std::string& key) const {
+       29:   17:    unsigned long hash = 5381;
+      111:   18:    for (char c : key) {
+branch  0 taken 82
+branch  1 taken 29
+       82:   19:        hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
+        -:   20:    }
+       29:   21:    return hash % capacity;
+        -:   22:}
+        -:   23:
+function _ZN9HashTable6resizeEv called 2 returned 100% blocks executed 100%
+        2:   24:void HashTable::resize() {
+        2:   25:    int old_capacity = capacity;
+        2:   26:    HashNode** old_table = table;
+        -:   27:    
+        2:   28:    capacity *= 2;
+        2:   29:    table = new HashNode*[capacity];
+       14:   30:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 12
+branch  1 taken 2
+       12:   31:        table[i] = nullptr;
+       12:   32:    }
+        2:   33:    count = 0;
+        -:   34:    
+        8:   35:    for (int i = 0; i < old_capacity; ++i) {
+branch  0 taken 6
+branch  1 taken 2
+        6:   36:        HashNode* current = old_table[i];
+       11:   37:        while (current) {
+branch  0 taken 5
+branch  1 taken 6
+        5:   38:            insert(current->key, current->value);
+        5:   39:            HashNode* temp = current;
+        5:   40:            current = current->next;
+        5:   41:            delete temp;
+branch  0 taken 0
+branch  1 taken 5
+        -:   42:        }
+        6:   43:    }
+        2:   44:    delete[] old_table;
+branch  0 taken 0
+branch  1 taken 2
+        2:   45:}
+        -:   46:
+function _ZN9HashTable6insertERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_ called 15 returned 100% blocks executed 75%
+       15:   47:void HashTable::insert(const std::string& key, const std::string& value) {
+       15:   48:    if (count >= capacity * 0.75) {
+branch  0 taken 13
+branch  1 taken 2
+        2:   49:        resize();
+        2:   50:    }
+       15:   51:    int index = hash_function(key);
+       15:   52:    HashNode* current = table[index];
+       15:   53:    while (current) {
+branch  0 taken 1
+branch  1 taken 14
+        1:   54:        if (current->key == key) {
+branch  0 taken 1
+branch  1 taken 0
+        1:   55:            current->value = value;
+        1:   56:            return;
+        -:   57:        }
+    #####:   58:        current = current->next;
+        -:   59:    }
+       14:   60:    HashNode* newNode = new HashNode(key, value);
+branch  0 taken 14
+branch  1 taken 0
+       14:   61:    newNode->next = table[index];
+       14:   62:    table[index] = newNode;
+       14:   63:    count++;
+       15:   64:}
+        -:   65:
+function _ZN9HashTable6removeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 2 returned 100% blocks executed 81%
+        2:   66:void HashTable::remove(const std::string& key) {
+        2:   67:    int index = hash_function(key);
+        2:   68:    HashNode* current = table[index];
+        2:   69:    HashNode* prev = nullptr;
+        2:   70:    while (current) {
+branch  0 taken 1
+branch  1 taken 1
+        1:   71:        if (current->key == key) {
+branch  0 taken 0
+branch  1 taken 1
+        1:   72:            if (prev) {
+branch  0 taken 0
+branch  1 taken 1
+    #####:   73:                prev->next = current->next;
+    #####:   74:            } else {
+        1:   75:                table[index] = current->next;
+        -:   76:            }
+        1:   77:            delete current;
+branch  0 taken 0
+branch  1 taken 1
+        1:   78:            count--;
+        1:   79:            return;
+        -:   80:        }
+    #####:   81:        prev = current;
+    #####:   82:        current = current->next;
+        -:   83:    }
+        2:   84:}
+        -:   85:
+function _ZNK9HashTable3getERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 8 returned 100% blocks executed 66%
+        8:   86:std::string HashTable::get(const std::string& key) const {
+        8:   87:    int index = hash_function(key);
+        8:   88:    HashNode* current = table[index];
+        8:   89:    while (current) {
+branch  0 taken 7
+branch  1 taken 1
+        7:   90:        if (current->key == key) {
+branch  0 taken 0
+branch  1 taken 7
+        7:   91:            return current->value;
+        -:   92:        }
+    #####:   93:        current = current->next;
+        -:   94:    }
+        1:   95:    throw std::out_of_range("Key not found");
+branch  0 taken 1
+branch  1 taken 0
+    #####:   96:}
+        -:   97:
+function _ZNK9HashTable8containsERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 4 returned 100% blocks executed 85%
+        4:   98:bool HashTable::contains(const std::string& key) const {
+        4:   99:    int index = hash_function(key);
+        4:  100:    HashNode* current = table[index];
+        4:  101:    while (current) {
+branch  0 taken 1
+branch  1 taken 3
+        1:  102:        if (current->key == key) {
+branch  0 taken 1
+branch  1 taken 0
+        1:  103:            return true;
+        -:  104:        }
+    #####:  105:        current = current->next;
+        -:  106:    }
+        3:  107:    return false;
+        4:  108:}
+        -:  109:
+function _ZNK9HashTable4sizeEv called 5 returned 100% blocks executed 100%
+        5:  110:int HashTable::size() const {
+        5:  111:    return count;
+        -:  112:}
+        -:  113:
+function _ZN9HashTable5clearEv called 7 returned 100% blocks executed 100%
+        7:  114:void HashTable::clear() {
+      103:  115:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 96
+branch  1 taken 7
+       96:  116:        HashNode* current = table[i];
+      104:  117:        while (current) {
+branch  0 taken 8
+branch  1 taken 96
+        8:  118:            HashNode* temp = current;
+        8:  119:            current = current->next;
+        8:  120:            delete temp;
+branch  0 taken 0
+branch  1 taken 8
+        -:  121:        }
+       96:  122:        table[i] = nullptr;
+       96:  123:    }
+        7:  124:    count = 0;
+        7:  125:}
+        -:  126:
+function _ZNK9HashTable9serializeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 2 returned 100% blocks executed 90%
+        2:  127:void HashTable::serialize(const std::string& filename) const {
+        2:  128:    std::ofstream out(filename, std::ios::binary);
+        2:  129:    if (!out) throw std::runtime_error("Cannot open file for writing");
+branch  0 taken 2
+branch  1 taken 0
+branch  2 taken 1
+branch  3 taken 1
+branch  4 taken 1
+branch  5 taken 0
+branch  6 taken 1
+branch  7 taken 0
+        1:  130:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+branch  0 taken 1
+branch  1 taken 0
+       17:  131:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 16
+branch  1 taken 1
+       16:  132:        HashNode* current = table[i];
+       18:  133:        while (current) {
+branch  0 taken 2
+branch  1 taken 16
+        2:  134:            size_t klen = current->key.size();
+        2:  135:            out.write(reinterpret_cast<const char*>(&klen), sizeof(klen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  136:            out.write(current->key.c_str(), klen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  137:            
+        2:  138:            size_t vlen = current->value.size();
+        2:  139:            out.write(reinterpret_cast<const char*>(&vlen), sizeof(vlen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  140:            out.write(current->value.c_str(), vlen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  141:            
+        2:  142:            current = current->next;
+        -:  143:        }
+       16:  144:    }
+        2:  145:}
+        -:  146:
+function _ZN9HashTable11deserializeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 2 returned 100% blocks executed 80%
+        2:  147:void HashTable::deserialize(const std::string& filename) {
+        2:  148:    std::ifstream in(filename, std::ios::binary);
+        2:  149:    if (!in) throw std::runtime_error("Cannot open file for reading");
+branch  0 taken 2
+branch  1 taken 0
+branch  2 taken 1
+branch  3 taken 1
+branch  4 taken 1
+branch  5 taken 0
+branch  6 taken 1
+branch  7 taken 0
+        1:  150:    clear();
+        -:  151:    int new_count;
+        1:  152:    in.read(reinterpret_cast<char*>(&new_count), sizeof(new_count));
+branch  0 taken 1
+branch  1 taken 0
+        3:  153:    for (int i = 0; i < new_count; ++i) {
+branch  0 taken 2
+branch  1 taken 1
+        -:  154:        size_t klen;
+        2:  155:        in.read(reinterpret_cast<char*>(&klen), sizeof(klen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  156:        std::string key(klen, '\0');
+branch  0 taken 2
+branch  1 taken 0
+        2:  157:        in.read(&key[0], klen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  158:        
+        -:  159:        size_t vlen;
+        2:  160:        in.read(reinterpret_cast<char*>(&vlen), sizeof(vlen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  161:        std::string value(vlen, '\0');
+branch  0 taken 2
+branch  1 taken 0
+        2:  162:        in.read(&value[0], vlen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  163:        
+        2:  164:        insert(key, value);
+branch  0 taken 2
+branch  1 taken 0
+        2:  165:    }
+        2:  166:}

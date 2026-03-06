@@ -1,0 +1,49 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/include/HashTableCuckoo.h
+        -:    0:Graph:CMakeFiles/tests.dir/src/HashTableCuckoo.cpp.gcno
+        -:    0:Data:CMakeFiles/tests.dir/src/HashTableCuckoo.cpp.gcda
+        -:    0:Runs:1
+        -:    0:Programs:1
+        -:    1:#ifndef HASH_TABLE_CUCKOO_H
+        -:    2:#define HASH_TABLE_CUCKOO_H
+        -:    3:
+        -:    4:#include <string>
+        -:    5:#include <fstream>
+        -:    6:
+function _ZN11CuckooEntryC1Ev called 140 returned 100% blocks executed 100%
+function _ZN11CuckooEntryD1Ev called 140 returned 100% blocks executed 100%
+function _ZN11CuckooEntryC2Ev called 140 returned 100% blocks executed 100%
+function _ZN11CuckooEntryD2Ev called 140 returned 100% blocks executed 100%
+      140:    7:struct CuckooEntry {
+        -:    8:    std::string key;
+        -:    9:    std::string value;
+      140:   10:    bool is_occupied = false;
+        -:   11:};
+        -:   12:
+        -:   13:class HashTableCuckoo {
+        -:   14:private:
+        -:   15:    CuckooEntry* table1;
+        -:   16:    CuckooEntry* table2;
+        -:   17:    int capacity;
+        -:   18:    int count;
+        -:   19:
+        -:   20:    int hash1(const std::string& key) const;
+        -:   21:    int hash2(const std::string& key) const;
+        -:   22:    void rehash();
+        -:   23:
+        -:   24:public:
+        -:   25:    HashTableCuckoo(int initial_capacity = 16);
+        -:   26:    ~HashTableCuckoo();
+        -:   27:
+        -:   28:    void insert(const std::string& key, const std::string& value);
+        -:   29:    void remove(const std::string& key);
+        -:   30:    std::string get(const std::string& key) const;
+        -:   31:    bool contains(const std::string& key) const;
+        -:   32:    int size() const;
+        -:   33:    void clear();
+        -:   34:
+        -:   35:    // Serialization
+        -:   36:    void serialize(const std::string& filename) const;
+        -:   37:    void deserialize(const std::string& filename);
+        -:   38:};
+        -:   39:
+        -:   40:#endif

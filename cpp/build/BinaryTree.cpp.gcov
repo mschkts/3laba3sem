@@ -1,0 +1,153 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/src/BinaryTree.cpp
+        -:    0:Graph:./CMakeFiles/main.dir/src/BinaryTree.cpp.gcno
+        -:    0:Data:-
+        -:    0:Runs:0
+        -:    0:Programs:0
+        -:    1:#include "BinaryTree.h"
+        -:    2:#include <stdexcept>
+        -:    3:
+    #####:    4:BinaryTree::BinaryTree() : root(nullptr), count(0) {}
+        -:    5:
+    #####:    6:BinaryTree::~BinaryTree() {
+    #####:    7:    clear();
+    #####:    8:}
+        -:    9:
+    #####:   10:TreeNode* BinaryTree::insert_recursive(TreeNode* node, int key, const std::string& value) {
+    #####:   11:    if (!node) {
+    #####:   12:        count++;
+    #####:   13:        return new TreeNode(key, value);
+        -:   14:    }
+    #####:   15:    if (key < node->key) {
+    #####:   16:        node->left = insert_recursive(node->left, key, value);
+    #####:   17:    } else if (key > node->key) {
+    #####:   18:        node->right = insert_recursive(node->right, key, value);
+    #####:   19:    } else {
+    #####:   20:        node->value = value; // Update value if key exists
+        -:   21:    }
+    #####:   22:    return node;
+    #####:   23:}
+        -:   24:
+    #####:   25:void BinaryTree::insert(int key, const std::string& value) {
+    #####:   26:    root = insert_recursive(root, key, value);
+    #####:   27:}
+        -:   28:
+    #####:   29:TreeNode* BinaryTree::find_min(TreeNode* node) const {
+    #####:   30:    while (node && node->left) {
+    #####:   31:        node = node->left;
+        -:   32:    }
+    #####:   33:    return node;
+        -:   34:}
+        -:   35:
+    #####:   36:TreeNode* BinaryTree::remove_recursive(TreeNode* node, int key) {
+    #####:   37:    if (!node) return nullptr;
+    #####:   38:    if (key < node->key) {
+    #####:   39:        node->left = remove_recursive(node->left, key);
+    #####:   40:    } else if (key > node->key) {
+    #####:   41:        node->right = remove_recursive(node->right, key);
+    #####:   42:    } else {
+    #####:   43:        if (!node->left) {
+    #####:   44:            TreeNode* temp = node->right;
+    #####:   45:            delete node;
+    #####:   46:            count--;
+    #####:   47:            return temp;
+    #####:   48:        } else if (!node->right) {
+    #####:   49:            TreeNode* temp = node->left;
+    #####:   50:            delete node;
+    #####:   51:            count--;
+    #####:   52:            return temp;
+        -:   53:        }
+    #####:   54:        TreeNode* temp = find_min(node->right);
+    #####:   55:        node->key = temp->key;
+    #####:   56:        node->value = temp->value;
+    #####:   57:        node->right = remove_recursive(node->right, temp->key);
+        -:   58:    }
+    #####:   59:    return node;
+    #####:   60:}
+        -:   61:
+    #####:   62:void BinaryTree::remove(int key) {
+    #####:   63:    root = remove_recursive(root, key);
+    #####:   64:}
+        -:   65:
+    #####:   66:TreeNode* BinaryTree::search_recursive(TreeNode* node, int key) const {
+    #####:   67:    if (!node || node->key == key) return node;
+    #####:   68:    if (key < node->key) return search_recursive(node->left, key);
+    #####:   69:    return search_recursive(node->right, key);
+    #####:   70:}
+        -:   71:
+    #####:   72:std::string BinaryTree::search(int key) const {
+    #####:   73:    TreeNode* result = search_recursive(root, key);
+    #####:   74:    if (!result) throw std::out_of_range("Key not found");
+    #####:   75:    return result->value;
+    #####:   76:}
+        -:   77:
+    #####:   78:bool BinaryTree::contains(int key) const {
+    #####:   79:    return search_recursive(root, key) != nullptr;
+        -:   80:}
+        -:   81:
+    #####:   82:int BinaryTree::size() const {
+    #####:   83:    return count;
+        -:   84:}
+        -:   85:
+    #####:   86:void BinaryTree::clear_recursive(TreeNode* node) {
+    #####:   87:    if (node) {
+    #####:   88:        clear_recursive(node->left);
+    #####:   89:        clear_recursive(node->right);
+    #####:   90:        delete node;
+    #####:   91:    }
+    #####:   92:}
+        -:   93:
+    #####:   94:void BinaryTree::clear() {
+    #####:   95:    clear_recursive(root);
+    #####:   96:    root = nullptr;
+    #####:   97:    count = 0;
+    #####:   98:}
+        -:   99:
+    #####:  100:void BinaryTree::serialize_recursive(TreeNode* node, std::ofstream& out) const {
+    #####:  101:    if (!node) {
+    #####:  102:        int marker = -1;
+    #####:  103:        out.write(reinterpret_cast<const char*>(&marker), sizeof(marker));
+    #####:  104:        return;
+        -:  105:    }
+    #####:  106:    int marker = 1;
+    #####:  107:    out.write(reinterpret_cast<const char*>(&marker), sizeof(marker));
+    #####:  108:    out.write(reinterpret_cast<const char*>(&node->key), sizeof(node->key));
+    #####:  109:    size_t len = node->value.size();
+    #####:  110:    out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+    #####:  111:    out.write(node->value.c_str(), len);
+        -:  112:    
+    #####:  113:    serialize_recursive(node->left, out);
+    #####:  114:    serialize_recursive(node->right, out);
+    #####:  115:}
+        -:  116:
+    #####:  117:void BinaryTree::serialize(const std::string& filename) const {
+    #####:  118:    std::ofstream out(filename, std::ios::binary);
+    #####:  119:    if (!out) throw std::runtime_error("Cannot open file for writing");
+    #####:  120:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+    #####:  121:    serialize_recursive(root, out);
+    #####:  122:}
+        -:  123:
+    #####:  124:TreeNode* BinaryTree::deserialize_recursive(std::ifstream& in) {
+        -:  125:    int marker;
+    #####:  126:    in.read(reinterpret_cast<char*>(&marker), sizeof(marker));
+    #####:  127:    if (marker == -1) return nullptr;
+        -:  128:    
+        -:  129:    int key;
+    #####:  130:    in.read(reinterpret_cast<char*>(&key), sizeof(key));
+        -:  131:    size_t len;
+    #####:  132:    in.read(reinterpret_cast<char*>(&len), sizeof(len));
+    #####:  133:    std::string value(len, '\0');
+    #####:  134:    in.read(&value[0], len);
+        -:  135:    
+    #####:  136:    TreeNode* node = new TreeNode(key, value);
+    #####:  137:    node->left = deserialize_recursive(in);
+    #####:  138:    node->right = deserialize_recursive(in);
+    #####:  139:    return node;
+    #####:  140:}
+        -:  141:
+    #####:  142:void BinaryTree::deserialize(const std::string& filename) {
+    #####:  143:    std::ifstream in(filename, std::ios::binary);
+    #####:  144:    if (!in) throw std::runtime_error("Cannot open file for reading");
+    #####:  145:    clear();
+    #####:  146:    in.read(reinterpret_cast<char*>(&count), sizeof(count));
+    #####:  147:    root = deserialize_recursive(in);
+    #####:  148:}

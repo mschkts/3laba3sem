@@ -1,0 +1,50 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/include/BinaryTree.h
+        -:    0:Graph:./CMakeFiles/main.dir/src/BinaryTree.cpp.gcno
+        -:    0:Data:-
+        -:    0:Runs:0
+        -:    0:Programs:0
+        -:    1:#ifndef BINARY_TREE_H
+        -:    2:#define BINARY_TREE_H
+        -:    3:
+        -:    4:#include <string>
+        -:    5:#include <fstream>
+        -:    6:
+        -:    7:struct TreeNode {
+        -:    8:    int key;
+        -:    9:    std::string value;
+        -:   10:    TreeNode* left;
+        -:   11:    TreeNode* right;
+    #####:   12:    TreeNode(int k, const std::string& v) : key(k), value(v), left(nullptr), right(nullptr) {}
+        -:   13:};
+        -:   14:
+        -:   15:class BinaryTree {
+        -:   16:private:
+        -:   17:    TreeNode* root;
+        -:   18:    int count;
+        -:   19:
+        -:   20:    TreeNode* insert_recursive(TreeNode* node, int key, const std::string& value);
+        -:   21:    TreeNode* remove_recursive(TreeNode* node, int key);
+        -:   22:    TreeNode* find_min(TreeNode* node) const;
+        -:   23:    void clear_recursive(TreeNode* node);
+        -:   24:    TreeNode* search_recursive(TreeNode* node, int key) const;
+        -:   25:    
+        -:   26:    void serialize_recursive(TreeNode* node, std::ofstream& out) const;
+        -:   27:    TreeNode* deserialize_recursive(std::ifstream& in);
+        -:   28:
+        -:   29:public:
+        -:   30:    BinaryTree();
+        -:   31:    ~BinaryTree();
+        -:   32:
+        -:   33:    void insert(int key, const std::string& value);
+        -:   34:    void remove(int key);
+        -:   35:    std::string search(int key) const;
+        -:   36:    bool contains(int key) const;
+        -:   37:    int size() const;
+        -:   38:    void clear();
+        -:   39:
+        -:   40:    // Serialization
+        -:   41:    void serialize(const std::string& filename) const;
+        -:   42:    void deserialize(const std::string& filename);
+        -:   43:};
+        -:   44:
+        -:   45:#endif

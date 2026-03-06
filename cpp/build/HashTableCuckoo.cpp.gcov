@@ -1,0 +1,363 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/src/HashTableCuckoo.cpp
+        -:    0:Graph:CMakeFiles/tests.dir/src/HashTableCuckoo.cpp.gcno
+        -:    0:Data:CMakeFiles/tests.dir/src/HashTableCuckoo.cpp.gcda
+        -:    0:Runs:1
+        -:    0:Programs:1
+        -:    1:#include "HashTableCuckoo.h"
+        -:    2:#include <stdexcept>
+        -:    3:#include <algorithm>
+        -:    4:
+function _ZN15HashTableCuckooC2Ei called 5 returned 100% blocks executed 77%
+function _ZN15HashTableCuckooC1Ei called 5 returned 100% blocks executed 100%
+       10:    5:HashTableCuckoo::HashTableCuckoo(int initial_capacity) : capacity(initial_capacity), count(0) {
+        5:    6:    table1 = new CuckooEntry[capacity];
+branch  0 taken 5
+branch  1 taken 0
+        5:    7:    table2 = new CuckooEntry[capacity];
+branch  0 taken 5
+branch  1 taken 0
+       10:    8:}
+        -:    9:
+function _ZN15HashTableCuckooD2Ev called 5 returned 100% blocks executed 69%
+function _ZN15HashTableCuckooD1Ev called 5 returned 100% blocks executed 100%
+       10:   10:HashTableCuckoo::~HashTableCuckoo() {
+        5:   11:    delete[] table1;
+branch  0 taken 5
+branch  1 taken 0
+        5:   12:    delete[] table2;
+branch  0 taken 5
+branch  1 taken 0
+       10:   13:}
+        -:   14:
+function _ZNK15HashTableCuckoo5hash1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 40 returned 100% blocks executed 100%
+       40:   15:int HashTableCuckoo::hash1(const std::string& key) const {
+       40:   16:    unsigned long hash = 5381;
+      160:   17:    for (char c : key) {
+branch  0 taken 120
+branch  1 taken 40
+      120:   18:        hash = ((hash << 5) + hash) + c;
+        -:   19:    }
+       40:   20:    return hash % capacity;
+        -:   21:}
+        -:   22:
+function _ZNK15HashTableCuckoo5hash2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 17 returned 100% blocks executed 100%
+       17:   23:int HashTableCuckoo::hash2(const std::string& key) const {
+       17:   24:    unsigned long hash = 0;
+       69:   25:    for (char c : key) {
+branch  0 taken 52
+branch  1 taken 17
+       52:   26:        hash = c + (hash << 6) + (hash << 16) - hash;
+        -:   27:    }
+       17:   28:    return hash % capacity;
+        -:   29:}
+        -:   30:
+function _ZN15HashTableCuckoo6rehashEv called 1 returned 100% blocks executed 75%
+        1:   31:void HashTableCuckoo::rehash() {
+        1:   32:    int old_capacity = capacity;
+        1:   33:    CuckooEntry* old_table1 = table1;
+        1:   34:    CuckooEntry* old_table2 = table2;
+        -:   35:    
+        1:   36:    capacity *= 2;
+        1:   37:    table1 = new CuckooEntry[capacity];
+branch  0 taken 0
+branch  1 taken 1
+        1:   38:    table2 = new CuckooEntry[capacity];
+branch  0 taken 0
+branch  1 taken 1
+        1:   39:    count = 0;
+        -:   40:    
+        3:   41:    for (int i = 0; i < old_capacity; ++i) {
+branch  0 taken 1
+branch  1 taken 2
+        2:   42:        if (old_table1[i].is_occupied) {
+branch  0 taken 0
+branch  1 taken 2
+        2:   43:            insert(old_table1[i].key, old_table1[i].value);
+        2:   44:        }
+        2:   45:        if (old_table2[i].is_occupied) {
+branch  0 taken 2
+branch  1 taken 0
+    #####:   46:            insert(old_table2[i].key, old_table2[i].value);
+    #####:   47:        }
+        2:   48:    }
+        -:   49:    
+        1:   50:    delete[] old_table1;
+branch  0 taken 0
+branch  1 taken 1
+        1:   51:    delete[] old_table2;
+branch  0 taken 0
+branch  1 taken 1
+        1:   52:}
+        -:   53:
+function _ZN15HashTableCuckoo6insertERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_ called 12 returned 100% blocks executed 44%
+       12:   54:void HashTableCuckoo::insert(const std::string& key, const std::string& value) {
+       12:   55:    if (contains(key)) {
+branch  0 taken 11
+branch  1 taken 1
+        -:   56:        // Update existing
+        1:   57:        int idx1 = hash1(key);
+        1:   58:        if (table1[idx1].is_occupied && table1[idx1].key == key) {
+branch  0 taken 1
+branch  1 taken 0
+branch  2 taken 0
+branch  3 taken 1
+        1:   59:            table1[idx1].value = value;
+        1:   60:            return;
+        -:   61:        }
+    #####:   62:        int idx2 = hash2(key);
+    #####:   63:        if (table2[idx2].is_occupied && table2[idx2].key == key) {
+branch  0 never executed
+branch  1 never executed
+branch  2 never executed
+branch  3 never executed
+    #####:   64:            table2[idx2].value = value;
+    #####:   65:            return;
+        -:   66:        }
+    #####:   67:    }
+        -:   68:
+       11:   69:    if (count >= capacity) {
+branch  0 taken 10
+branch  1 taken 1
+        1:   70:        rehash();
+        1:   71:    }
+        -:   72:
+       11:   73:    std::string current_key = key;
+       11:   74:    std::string current_value = value;
+branch  0 taken 11
+branch  1 taken 0
+        -:   75:    
+       11:   76:    int max_loop = 50; // Threshold to detect cycles
+        -:   77:    
+       11:   78:    for (int i = 0; i < max_loop; ++i) {
+branch  0 taken 11
+branch  1 taken 0
+       11:   79:        int idx1 = hash1(current_key);
+       11:   80:        if (!table1[idx1].is_occupied) {
+branch  0 taken 11
+branch  1 taken 0
+       11:   81:            table1[idx1].key = current_key;
+branch  0 taken 11
+branch  1 taken 0
+       11:   82:            table1[idx1].value = current_value;
+branch  0 taken 11
+branch  1 taken 0
+       11:   83:            table1[idx1].is_occupied = true;
+       11:   84:            count++;
+       11:   85:            return;
+        -:   86:        }
+        -:   87:        
+        -:   88:        // Evict from table1
+    #####:   89:        std::swap(current_key, table1[idx1].key);
+    #####:   90:        std::swap(current_value, table1[idx1].value);
+        -:   91:        
+    #####:   92:        int idx2 = hash2(current_key);
+    #####:   93:        if (!table2[idx2].is_occupied) {
+branch  0 never executed
+branch  1 never executed
+    #####:   94:            table2[idx2].key = current_key;
+branch  0 never executed
+branch  1 never executed
+    #####:   95:            table2[idx2].value = current_value;
+branch  0 never executed
+branch  1 never executed
+    #####:   96:            table2[idx2].is_occupied = true;
+    #####:   97:            count++;
+    #####:   98:            return;
+        -:   99:        }
+        -:  100:        
+        -:  101:        // Evict from table2
+    #####:  102:        std::swap(current_key, table2[idx2].key);
+    #####:  103:        std::swap(current_value, table2[idx2].value);
+    #####:  104:    }
+        -:  105:    
+        -:  106:    // If we reach here, we have a cycle
+    #####:  107:    rehash();
+branch  0 never executed
+branch  1 never executed
+    #####:  108:    insert(current_key, current_value);
+branch  0 never executed
+branch  1 never executed
+       12:  109:}
+branch  0 taken 0
+branch  1 taken 11
+        -:  110:
+function _ZN15HashTableCuckoo6removeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 3 returned 100% blocks executed 71%
+        3:  111:void HashTableCuckoo::remove(const std::string& key) {
+        3:  112:    int idx1 = hash1(key);
+        3:  113:    if (table1[idx1].is_occupied && table1[idx1].key == key) {
+branch  0 taken 2
+branch  1 taken 1
+branch  2 taken 0
+branch  3 taken 2
+        2:  114:        table1[idx1].is_occupied = false;
+        2:  115:        count--;
+        2:  116:        return;
+        -:  117:    }
+        -:  118:    
+        1:  119:    int idx2 = hash2(key);
+        1:  120:    if (table2[idx2].is_occupied && table2[idx2].key == key) {
+branch  0 taken 0
+branch  1 taken 1
+branch  2 never executed
+branch  3 never executed
+    #####:  121:        table2[idx2].is_occupied = false;
+    #####:  122:        count--;
+    #####:  123:        return;
+        -:  124:    }
+        3:  125:}
+        -:  126:
+function _ZNK15HashTableCuckoo3getERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 8 returned 100% blocks executed 58%
+        8:  127:std::string HashTableCuckoo::get(const std::string& key) const {
+        8:  128:    int idx1 = hash1(key);
+        8:  129:    if (table1[idx1].is_occupied && table1[idx1].key == key) {
+branch  0 taken 7
+branch  1 taken 1
+branch  2 taken 0
+branch  3 taken 7
+        7:  130:        return table1[idx1].value;
+        -:  131:    }
+        -:  132:    
+        1:  133:    int idx2 = hash2(key);
+        1:  134:    if (table2[idx2].is_occupied && table2[idx2].key == key) {
+branch  0 taken 0
+branch  1 taken 1
+    #####:  135:        return table2[idx2].value;
+        -:  136:    }
+        -:  137:    
+        1:  138:    throw std::out_of_range("Key not found");
+branch  0 taken 1
+branch  1 taken 0
+        7:  139:}
+        -:  140:
+function _ZNK15HashTableCuckoo8containsERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 17 returned 100% blocks executed 75%
+       17:  141:bool HashTableCuckoo::contains(const std::string& key) const {
+       17:  142:    int idx1 = hash1(key);
+       17:  143:    if (table1[idx1].is_occupied && table1[idx1].key == key) {
+branch  0 taken 3
+branch  1 taken 14
+branch  2 taken 1
+branch  3 taken 2
+        2:  144:        return true;
+        -:  145:    }
+        -:  146:    
+       15:  147:    int idx2 = hash2(key);
+       15:  148:    if (table2[idx2].is_occupied && table2[idx2].key == key) {
+branch  0 taken 0
+branch  1 taken 15
+branch  2 never executed
+branch  3 never executed
+    #####:  149:        return true;
+        -:  150:    }
+        -:  151:    
+       15:  152:    return false;
+       17:  153:}
+        -:  154:
+function _ZNK15HashTableCuckoo4sizeEv called 6 returned 100% blocks executed 100%
+        6:  155:int HashTableCuckoo::size() const {
+        6:  156:    return count;
+        -:  157:}
+        -:  158:
+function _ZN15HashTableCuckoo5clearEv called 2 returned 100% blocks executed 100%
+        2:  159:void HashTableCuckoo::clear() {
+       22:  160:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 20
+branch  1 taken 2
+       20:  161:        table1[i].is_occupied = false;
+       20:  162:        table2[i].is_occupied = false;
+       20:  163:    }
+        2:  164:    count = 0;
+        2:  165:}
+        -:  166:
+function _ZNK15HashTableCuckoo9serializeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 2 returned 100% blocks executed 88%
+        2:  167:void HashTableCuckoo::serialize(const std::string& filename) const {
+        2:  168:    std::ofstream out(filename, std::ios::binary);
+        2:  169:    if (!out) throw std::runtime_error("Cannot open file for writing");
+branch  0 taken 2
+branch  1 taken 0
+branch  2 taken 1
+branch  3 taken 1
+branch  4 taken 1
+branch  5 taken 0
+branch  6 taken 1
+branch  7 taken 0
+        -:  170:    
+        1:  171:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+branch  0 taken 1
+branch  1 taken 0
+        -:  172:    
+function _ZZNK15HashTableCuckoo9serializeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEENK3$_0clERK11CuckooEntry called 32 returned 100% blocks executed 100%
+       33:  173:    auto write_entry = [&out](const CuckooEntry& entry) {
+       32:  174:        if (entry.is_occupied) {
+branch  0 taken 30
+branch  1 taken 2
+        2:  175:            size_t klen = entry.key.size();
+        2:  176:            out.write(reinterpret_cast<const char*>(&klen), sizeof(klen));
+        2:  177:            out.write(entry.key.c_str(), klen);
+        -:  178:            
+        2:  179:            size_t vlen = entry.value.size();
+        2:  180:            out.write(reinterpret_cast<const char*>(&vlen), sizeof(vlen));
+        2:  181:            out.write(entry.value.c_str(), vlen);
+        2:  182:        }
+       32:  183:    };
+        -:  184:    
+       17:  185:    for (int i = 0; i < capacity; ++i) {
+branch  0 taken 16
+branch  1 taken 1
+       16:  186:        write_entry(table1[i]);
+branch  0 taken 16
+branch  1 taken 0
+       16:  187:        write_entry(table2[i]);
+branch  0 taken 16
+branch  1 taken 0
+       16:  188:    }
+        2:  189:}
+        -:  190:
+function _ZN15HashTableCuckoo11deserializeERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE called 2 returned 100% blocks executed 80%
+        2:  191:void HashTableCuckoo::deserialize(const std::string& filename) {
+        2:  192:    std::ifstream in(filename, std::ios::binary);
+        2:  193:    if (!in) throw std::runtime_error("Cannot open file for reading");
+branch  0 taken 2
+branch  1 taken 0
+branch  2 taken 1
+branch  3 taken 1
+branch  4 taken 1
+branch  5 taken 0
+branch  6 taken 1
+branch  7 taken 0
+        -:  194:    
+        1:  195:    clear();
+        -:  196:    int new_count;
+        1:  197:    in.read(reinterpret_cast<char*>(&new_count), sizeof(new_count));
+branch  0 taken 1
+branch  1 taken 0
+        -:  198:    
+        3:  199:    for (int i = 0; i < new_count; ++i) {
+branch  0 taken 2
+branch  1 taken 1
+        -:  200:        size_t klen;
+        2:  201:        in.read(reinterpret_cast<char*>(&klen), sizeof(klen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  202:        std::string key(klen, '\0');
+branch  0 taken 2
+branch  1 taken 0
+        2:  203:        in.read(&key[0], klen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  204:        
+        -:  205:        size_t vlen;
+        2:  206:        in.read(reinterpret_cast<char*>(&vlen), sizeof(vlen));
+branch  0 taken 2
+branch  1 taken 0
+        2:  207:        std::string value(vlen, '\0');
+branch  0 taken 2
+branch  1 taken 0
+        2:  208:        in.read(&value[0], vlen);
+branch  0 taken 2
+branch  1 taken 0
+        -:  209:        
+        2:  210:        insert(key, value);
+branch  0 taken 2
+branch  1 taken 0
+        2:  211:    }
+        2:  212:}

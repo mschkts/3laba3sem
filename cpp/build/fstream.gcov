@@ -1,0 +1,1600 @@
+        -:    0:Source:/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/fstream
+        -:    0:Graph:./CMakeFiles/main.dir/src/BinaryTree.cpp.gcno
+        -:    0:Data:-
+        -:    0:Runs:0
+        -:    0:Programs:0
+        -:    1:// -*- C++ -*-
+        -:    2://===----------------------------------------------------------------------===//
+        -:    3://
+        -:    4:// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
+        -:    5:// See https://llvm.org/LICENSE.txt for license information.
+        -:    6:// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+        -:    7://
+        -:    8://===----------------------------------------------------------------------===//
+        -:    9:
+        -:   10:#ifndef _LIBCPP_FSTREAM
+        -:   11:#define _LIBCPP_FSTREAM
+        -:   12:
+        -:   13:/*
+        -:   14:    fstream synopsis
+        -:   15:
+        -:   16:template <class charT, class traits = char_traits<charT> >
+        -:   17:class basic_filebuf
+        -:   18:    : public basic_streambuf<charT, traits>
+        -:   19:{
+        -:   20:public:
+        -:   21:    typedef charT                          char_type;
+        -:   22:    typedef traits                         traits_type;
+        -:   23:    typedef typename traits_type::int_type int_type;
+        -:   24:    typedef typename traits_type::pos_type pos_type;
+        -:   25:    typedef typename traits_type::off_type off_type;
+        -:   26:
+        -:   27:    // 27.9.1.2 Constructors/destructor:
+        -:   28:    basic_filebuf();
+        -:   29:    basic_filebuf(basic_filebuf&& rhs);
+        -:   30:    virtual ~basic_filebuf();
+        -:   31:
+        -:   32:    // 27.9.1.3 Assign/swap:
+        -:   33:    basic_filebuf& operator=(basic_filebuf&& rhs);
+        -:   34:    void swap(basic_filebuf& rhs);
+        -:   35:
+        -:   36:    // 27.9.1.4 Members:
+        -:   37:    bool is_open() const;
+        -:   38:    basic_filebuf* open(const char* s, ios_base::openmode mode);
+        -:   39:    basic_filebuf* open(const string& s, ios_base::openmode mode);
+        -:   40:    basic_filebuf* open(const filesystem::path& p, ios_base::openmode mode); // C++17
+        -:   41:    basic_filebuf* close();
+        -:   42:
+        -:   43:protected:
+        -:   44:    // 27.9.1.5 Overridden virtual functions:
+        -:   45:    virtual streamsize showmanyc();
+        -:   46:    virtual int_type underflow();
+        -:   47:    virtual int_type uflow();
+        -:   48:    virtual int_type pbackfail(int_type c = traits_type::eof());
+        -:   49:    virtual int_type overflow (int_type c = traits_type::eof());
+        -:   50:    virtual basic_streambuf<char_type, traits_type>* setbuf(char_type* s, streamsize n);
+        -:   51:    virtual pos_type seekoff(off_type off, ios_base::seekdir way,
+        -:   52:                             ios_base::openmode which = ios_base::in | ios_base::out);
+        -:   53:    virtual pos_type seekpos(pos_type sp,
+        -:   54:                             ios_base::openmode which = ios_base::in | ios_base::out);
+        -:   55:    virtual int sync();
+        -:   56:    virtual void imbue(const locale& loc);
+        -:   57:};
+        -:   58:
+        -:   59:template <class charT, class traits>
+        -:   60:  void
+        -:   61:  swap(basic_filebuf<charT, traits>& x, basic_filebuf<charT, traits>& y);
+        -:   62:
+        -:   63:typedef basic_filebuf<char>    filebuf;
+        -:   64:typedef basic_filebuf<wchar_t> wfilebuf;
+        -:   65:
+        -:   66:template <class charT, class traits = char_traits<charT> >
+        -:   67:class basic_ifstream
+        -:   68:    : public basic_istream<charT,traits>
+        -:   69:{
+        -:   70:public:
+        -:   71:    typedef charT                          char_type;
+        -:   72:    typedef traits                         traits_type;
+        -:   73:    typedef typename traits_type::int_type int_type;
+        -:   74:    typedef typename traits_type::pos_type pos_type;
+        -:   75:    typedef typename traits_type::off_type off_type;
+        -:   76:    using native_handle_type = typename basic_filebuf<charT, traits>::native_handle_type; // Since C++26
+        -:   77:
+        -:   78:    basic_ifstream();
+        -:   79:    explicit basic_ifstream(const char* s, ios_base::openmode mode = ios_base::in);
+        -:   80:    explicit basic_ifstream(const string& s, ios_base::openmode mode = ios_base::in);
+        -:   81:    template<class T>
+        -:   82:    explicit basic_ifstream(const T& s, ios_base::openmode mode = ios_base::in); // Since C++17
+        -:   83:    basic_ifstream(basic_ifstream&& rhs);
+        -:   84:
+        -:   85:    basic_ifstream& operator=(basic_ifstream&& rhs);
+        -:   86:    void swap(basic_ifstream& rhs);
+        -:   87:
+        -:   88:    basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -:   89:    native_handle_type native_handle() const noexcept; // Since C++26
+        -:   90:    bool is_open() const;
+        -:   91:    void open(const char* s, ios_base::openmode mode = ios_base::in);
+        -:   92:    void open(const string& s, ios_base::openmode mode = ios_base::in);
+        -:   93:    void open(const filesystem::path& s, ios_base::openmode mode = ios_base::in); // C++17
+        -:   94:
+        -:   95:    void close();
+        -:   96:};
+        -:   97:
+        -:   98:template <class charT, class traits>
+        -:   99:  void
+        -:  100:  swap(basic_ifstream<charT, traits>& x, basic_ifstream<charT, traits>& y);
+        -:  101:
+        -:  102:typedef basic_ifstream<char>    ifstream;
+        -:  103:typedef basic_ifstream<wchar_t> wifstream;
+        -:  104:
+        -:  105:template <class charT, class traits = char_traits<charT> >
+        -:  106:class basic_ofstream
+        -:  107:    : public basic_ostream<charT,traits>
+        -:  108:{
+        -:  109:public:
+        -:  110:    typedef charT                          char_type;
+        -:  111:    typedef traits                         traits_type;
+        -:  112:    typedef typename traits_type::int_type int_type;
+        -:  113:    typedef typename traits_type::pos_type pos_type;
+        -:  114:    typedef typename traits_type::off_type off_type;
+        -:  115:    using native_handle_type = typename basic_filebuf<charT, traits>::native_handle_type; // Since C++26
+        -:  116:
+        -:  117:    basic_ofstream();
+        -:  118:    explicit basic_ofstream(const char* s, ios_base::openmode mode = ios_base::out);
+        -:  119:    explicit basic_ofstream(const string& s, ios_base::openmode mode = ios_base::out);
+        -:  120:    template<class T>
+        -:  121:    explicit basic_ofstream(const T& s, ios_base::openmode mode = ios_base::out); // Since C++17
+        -:  122:    basic_ofstream(basic_ofstream&& rhs);
+        -:  123:
+        -:  124:    basic_ofstream& operator=(basic_ofstream&& rhs);
+        -:  125:    void swap(basic_ofstream& rhs);
+        -:  126:
+        -:  127:    basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -:  128:    native_handle_type native_handle() const noexcept; // Since C++26
+        -:  129:
+        -:  130:    bool is_open() const;
+        -:  131:    void open(const char* s, ios_base::openmode mode = ios_base::out);
+        -:  132:    void open(const string& s, ios_base::openmode mode = ios_base::out);
+        -:  133:    void open(const filesystem::path& p,
+        -:  134:              ios_base::openmode mode = ios_base::out); // C++17
+        -:  135:
+        -:  136:    void close();
+        -:  137:};
+        -:  138:
+        -:  139:template <class charT, class traits>
+        -:  140:  void
+        -:  141:  swap(basic_ofstream<charT, traits>& x, basic_ofstream<charT, traits>& y);
+        -:  142:
+        -:  143:typedef basic_ofstream<char>    ofstream;
+        -:  144:typedef basic_ofstream<wchar_t> wofstream;
+        -:  145:
+        -:  146:template <class charT, class traits=char_traits<charT> >
+        -:  147:class basic_fstream
+        -:  148:    : public basic_iostream<charT,traits>
+        -:  149:{
+        -:  150:public:
+        -:  151:    typedef charT                          char_type;
+        -:  152:    typedef traits                         traits_type;
+        -:  153:    typedef typename traits_type::int_type int_type;
+        -:  154:    typedef typename traits_type::pos_type pos_type;
+        -:  155:    typedef typename traits_type::off_type off_type;
+        -:  156:    using native_handle_type = typename basic_filebuf<charT, traits>::native_handle_type; // Since C++26
+        -:  157:
+        -:  158:    basic_fstream();
+        -:  159:    explicit basic_fstream(const char* s, ios_base::openmode mode = ios_base::in|ios_base::out);
+        -:  160:    explicit basic_fstream(const string& s, ios_base::openmode mode = ios_base::in|ios_base::out);
+        -:  161:    template<class T>
+        -:  162:    explicit basic_fstream(const T& s, ios_base::openmode mode = ios_base::in | ios_base::out); // Since C++17
+        -:  163:    basic_fstream(basic_fstream&& rhs);
+        -:  164:
+        -:  165:    basic_fstream& operator=(basic_fstream&& rhs);
+        -:  166:    void swap(basic_fstream& rhs);
+        -:  167:
+        -:  168:    basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -:  169:    native_handle_type native_handle() const noexcept; // Since C++26
+        -:  170:    bool is_open() const;
+        -:  171:    void open(const char* s, ios_base::openmode mode = ios_base::in|ios_base::out);
+        -:  172:    void open(const string& s, ios_base::openmode mode = ios_base::in|ios_base::out);
+        -:  173:    void open(const filesystem::path& s,
+        -:  174:              ios_base::openmode mode = ios_base::in|ios_base::out); // C++17
+        -:  175:
+        -:  176:    void close();
+        -:  177:};
+        -:  178:
+        -:  179:template <class charT, class traits>
+        -:  180:  void swap(basic_fstream<charT, traits>& x, basic_fstream<charT, traits>& y);
+        -:  181:
+        -:  182:typedef basic_fstream<char>    fstream;
+        -:  183:typedef basic_fstream<wchar_t> wfstream;
+        -:  184:
+        -:  185:}  // std
+        -:  186:
+        -:  187:*/
+        -:  188:
+        -:  189:#if __cplusplus < 201103L && defined(_LIBCPP_USE_FROZEN_CXX03_HEADERS)
+        -:  190:#  include <__cxx03/fstream>
+        -:  191:#else
+        -:  192:#  include <__config>
+        -:  193:
+        -:  194:#  if _LIBCPP_HAS_FILESYSTEM && _LIBCPP_HAS_LOCALIZATION
+        -:  195:
+        -:  196:#    include <__algorithm/max.h>
+        -:  197:#    include <__assert>
+        -:  198:#    include <__filesystem/path.h>
+        -:  199:#    include <__fwd/fstream.h>
+        -:  200:#    include <__locale>
+        -:  201:#    include <__memory/addressof.h>
+        -:  202:#    include <__memory/unique_ptr.h>
+        -:  203:#    include <__ostream/basic_ostream.h>
+        -:  204:#    include <__type_traits/enable_if.h>
+        -:  205:#    include <__type_traits/is_same.h>
+        -:  206:#    include <__utility/move.h>
+        -:  207:#    include <__utility/swap.h>
+        -:  208:#    include <__utility/unreachable.h>
+        -:  209:#    include <cstdio>
+        -:  210:#    include <istream>
+        -:  211:#    include <streambuf>
+        -:  212:#    include <typeinfo>
+        -:  213:#    include <version>
+        -:  214:
+        -:  215:#    if !defined(_LIBCPP_HAS_NO_PRAGMA_SYSTEM_HEADER)
+        -:  216:#      pragma GCC system_header
+        -:  217:#    endif
+        -:  218:
+        -:  219:_LIBCPP_PUSH_MACROS
+        -:  220:#    include <__undef_macros>
+        -:  221:
+        -:  222:_LIBCPP_BEGIN_NAMESPACE_STD
+        -:  223:
+        -:  224:#    if _LIBCPP_STD_VER >= 26 && defined(_LIBCPP_WIN32API)
+        -:  225:_LIBCPP_EXPORTED_FROM_ABI void* __filebuf_windows_native_handle(FILE* __file) noexcept;
+        -:  226:#    endif
+        -:  227:
+        -:  228:template <class _CharT, class _Traits>
+        -:  229:class _LIBCPP_TEMPLATE_VIS basic_filebuf : public basic_streambuf<_CharT, _Traits> {
+        -:  230:public:
+        -:  231:  typedef _CharT char_type;
+        -:  232:  typedef _Traits traits_type;
+        -:  233:  typedef typename traits_type::int_type int_type;
+        -:  234:  typedef typename traits_type::pos_type pos_type;
+        -:  235:  typedef typename traits_type::off_type off_type;
+        -:  236:  typedef typename traits_type::state_type state_type;
+        -:  237:#    if _LIBCPP_STD_VER >= 26
+        -:  238:#      if defined(_LIBCPP_WIN32API)
+        -:  239:  using native_handle_type = void*; // HANDLE
+        -:  240:#      elif __has_include(<unistd.h>)
+        -:  241:  using native_handle_type = int; // POSIX file descriptor
+        -:  242:#      else
+        -:  243:#        error "Provide a native file handle!"
+        -:  244:#      endif
+        -:  245:#    endif
+        -:  246:
+        -:  247:  // 27.9.1.2 Constructors/destructor:
+        -:  248:  basic_filebuf();
+        -:  249:  basic_filebuf(basic_filebuf&& __rhs);
+        -:  250:  ~basic_filebuf() override;
+        -:  251:
+        -:  252:  // 27.9.1.3 Assign/swap:
+        -:  253:  _LIBCPP_HIDE_FROM_ABI basic_filebuf& operator=(basic_filebuf&& __rhs);
+        -:  254:  void swap(basic_filebuf& __rhs);
+        -:  255:
+        -:  256:  // 27.9.1.4 Members:
+        -:  257:  _LIBCPP_HIDE_FROM_ABI bool is_open() const;
+        -:  258:  basic_filebuf* open(const char* __s, ios_base::openmode __mode);
+        -:  259:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -:  260:  basic_filebuf* open(const wchar_t* __s, ios_base::openmode __mode);
+        -:  261:#    endif
+        -:  262:  _LIBCPP_HIDE_FROM_ABI basic_filebuf* open(const string& __s, ios_base::openmode __mode);
+        -:  263:
+        -:  264:#    if _LIBCPP_STD_VER >= 17
+        -:  265:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY _LIBCPP_HIDE_FROM_ABI basic_filebuf*
+        -:  266:  open(const filesystem::path& __p, ios_base::openmode __mode) {
+        -:  267:    return open(__p.c_str(), __mode);
+        -:  268:  }
+        -:  269:#    endif
+        -:  270:  _LIBCPP_HIDE_FROM_ABI basic_filebuf* __open(int __fd, ios_base::openmode __mode);
+        -:  271:  basic_filebuf* close();
+        -:  272:#    if _LIBCPP_STD_VER >= 26
+        -:  273:  _LIBCPP_HIDE_FROM_ABI native_handle_type native_handle() const noexcept {
+        -:  274:    _LIBCPP_ASSERT_UNCATEGORIZED(this->is_open(), "File must be opened");
+        -:  275:#      if defined(_LIBCPP_WIN32API)
+        -:  276:    return std::__filebuf_windows_native_handle(__file_);
+        -:  277:#      elif __has_include(<unistd.h>)
+        -:  278:    return fileno(__file_);
+        -:  279:#      else
+        -:  280:#        error "Provide a way to determine the file native handle!"
+        -:  281:#      endif
+        -:  282:  }
+        -:  283:#    endif //  _LIBCPP_STD_VER >= 26
+        -:  284:
+        -:  285:  _LIBCPP_HIDE_FROM_ABI inline static const char* __make_mdstring(ios_base::openmode __mode) _NOEXCEPT;
+        -:  286:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -:  287:  _LIBCPP_HIDE_FROM_ABI inline static const wchar_t* __make_mdwstring(ios_base::openmode __mode) _NOEXCEPT;
+        -:  288:#    endif
+        -:  289:
+        -:  290:protected:
+        -:  291:  // 27.9.1.5 Overridden virtual functions:
+        -:  292:  int_type underflow() override;
+        -:  293:  int_type pbackfail(int_type __c = traits_type::eof()) override;
+        -:  294:  int_type overflow(int_type __c = traits_type::eof()) override;
+        -:  295:  basic_streambuf<char_type, traits_type>* setbuf(char_type* __s, streamsize __n) override;
+        -:  296:  pos_type
+        -:  297:  seekoff(off_type __off, ios_base::seekdir __way, ios_base::openmode __wch = ios_base::in | ios_base::out) override;
+        -:  298:  pos_type seekpos(pos_type __sp, ios_base::openmode __wch = ios_base::in | ios_base::out) override;
+        -:  299:  int sync() override;
+        -:  300:  void imbue(const locale& __loc) override;
+        -:  301:
+        -:  302:private:
+        -:  303:  char* __extbuf_;
+        -:  304:  const char* __extbufnext_;
+        -:  305:  const char* __extbufend_;
+        -:  306:  char __extbuf_min_[8];
+        -:  307:  size_t __ebs_;
+        -:  308:  char_type* __intbuf_;
+        -:  309:  size_t __ibs_;
+        -:  310:  FILE* __file_;
+        -:  311:  const codecvt<char_type, char, state_type>* __cv_;
+        -:  312:  state_type __st_;
+        -:  313:  state_type __st_last_;
+        -:  314:  ios_base::openmode __om_;
+        -:  315:  // There have been no file operations yet, which allows setting unbuffered
+        -:  316:  // I/O mode.
+        -:  317:  static const ios_base::openmode __no_io_operations = ios_base::trunc;
+        -:  318:  // Unbuffered I/O mode has been requested.
+        -:  319:  static const ios_base::openmode __use_unbuffered_io = ios_base::ate;
+        -:  320:  // Used to track the currently used mode and track whether the output should
+        -:  321:  // be unbuffered.
+        -:  322:  // [filebuf.virtuals]/12
+        -:  323:  //   If setbuf(0, 0) is called on a stream before any I/O has occurred on
+        -:  324:  //   that stream, the stream becomes unbuffered. Otherwise the results are
+        -:  325:  //   implementation-defined.
+        -:  326:  // This allows calling setbuf(0, 0)
+        -:  327:  // - before opening a file,
+        -:  328:  // - after opening a file, before
+        -:  329:  //   - a read
+        -:  330:  //   - a write
+        -:  331:  //   - a seek.
+        -:  332:  // Note that opening a file with ios_base::ate does a seek operation.
+        -:  333:  // Normally underflow, overflow, and sync change this flag to ios_base::in,
+        -:  334:  // ios_base_out, or 0.
+        -:  335:  //
+        -:  336:  // The ios_base::trunc and ios_base::ate flags are not used in __cm_. They
+        -:  337:  // are used to track the state of the unbuffered request. For readability
+        -:  338:  // they have the aliases __no_io_operations and __use_unbuffered_io
+        -:  339:  // respectively.
+        -:  340:  //
+        -:  341:  // The __no_io_operations and __use_unbuffered_io flags are used in the
+        -:  342:  // following way:
+        -:  343:  // - __no_io_operations is set upon construction to indicate the unbuffered
+        -:  344:  //   state can be set.
+        -:  345:  // - When requesting unbuffered output:
+        -:  346:  //   - If the file is open it sets the mode.
+        -:  347:  //   - Else places a request by adding the __use_unbuffered_io flag.
+        -:  348:  // - When a file is opened it checks whether both __no_io_operations and
+        -:  349:  //   __use_unbuffered_io are set. If so switches to unbuffered mode.
+        -:  350:  // - All file I/O operations change the mode effectively clearing the
+        -:  351:  //   __no_io_operations and __use_unbuffered_io flags.
+        -:  352:  ios_base::openmode __cm_;
+        -:  353:  bool __owns_eb_;
+        -:  354:  bool __owns_ib_;
+        -:  355:  bool __always_noconv_;
+        -:  356:
+        -:  357:  bool __read_mode();
+        -:  358:  void __write_mode();
+        -:  359:
+        -:  360:  _LIBCPP_HIDE_FROM_ABI static int __fseek(FILE* __file, pos_type __offset, int __whence);
+        -:  361:  _LIBCPP_HIDE_FROM_ABI static pos_type __ftell(FILE* __file);
+        -:  362:
+        -:  363:  _LIBCPP_EXPORTED_FROM_ABI friend FILE* __get_ostream_file(ostream&);
+        -:  364:
+        -:  365:  // There are multiple (__)open function, they use different C-API open
+        -:  366:  // function. After that call these functions behave the same. This function
+        -:  367:  // does that part and determines the final return value.
+        -:  368:  _LIBCPP_HIDE_FROM_ABI basic_filebuf* __do_open(FILE* __file, ios_base::openmode __mode) {
+        -:  369:    __file_ = __file;
+        -:  370:    if (!__file_)
+        -:  371:      return nullptr;
+        -:  372:
+        -:  373:    __om_ = __mode;
+        -:  374:    if (__cm_ == (__no_io_operations | __use_unbuffered_io)) {
+        -:  375:      std::setbuf(__file_, nullptr);
+        -:  376:      __cm_ = 0;
+        -:  377:    }
+        -:  378:
+        -:  379:    if (__mode & ios_base::ate) {
+        -:  380:      __cm_ = 0;
+        -:  381:      if (fseek(__file_, 0, SEEK_END)) {
+        -:  382:        fclose(__file_);
+        -:  383:        __file_ = nullptr;
+        -:  384:        return nullptr;
+        -:  385:      }
+        -:  386:    }
+        -:  387:
+        -:  388:    return this;
+        -:  389:  }
+        -:  390:
+        -:  391:  // If the file is already open, switch to unbuffered mode. Otherwise, record
+        -:  392:  // the request to use unbuffered mode so that we use that mode when we
+        -:  393:  // eventually open the file.
+        -:  394:  _LIBCPP_HIDE_FROM_ABI void __request_unbuffered_mode(char_type* __s, streamsize __n) {
+        -:  395:    if (__cm_ == __no_io_operations && __s == nullptr && __n == 0) {
+        -:  396:      if (__file_) {
+        -:  397:        std::setbuf(__file_, nullptr);
+        -:  398:        __cm_ = 0;
+        -:  399:      } else {
+        -:  400:        __cm_ = __no_io_operations | __use_unbuffered_io;
+        -:  401:      }
+        -:  402:    }
+        -:  403:  }
+        -:  404:};
+        -:  405:
+        -:  406:template <class _CharT, class _Traits>
+        -:  407:basic_filebuf<_CharT, _Traits>::basic_filebuf()
+        -:  408:    : __extbuf_(nullptr),
+        -:  409:      __extbufnext_(nullptr),
+        -:  410:      __extbufend_(nullptr),
+        -:  411:      __ebs_(0),
+        -:  412:      __intbuf_(nullptr),
+        -:  413:      __ibs_(0),
+        -:  414:      __file_(nullptr),
+        -:  415:      __cv_(nullptr),
+        -:  416:      __st_(),
+        -:  417:      __st_last_(),
+        -:  418:      __om_(0),
+        -:  419:      __cm_(__no_io_operations),
+        -:  420:      __owns_eb_(false),
+        -:  421:      __owns_ib_(false),
+        -:  422:      __always_noconv_(false) {
+        -:  423:  if (std::has_facet<codecvt<char_type, char, state_type> >(this->getloc())) {
+        -:  424:    __cv_            = &std::use_facet<codecvt<char_type, char, state_type> >(this->getloc());
+        -:  425:    __always_noconv_ = __cv_->always_noconv();
+        -:  426:  }
+        -:  427:  setbuf(nullptr, 4096);
+        -:  428:}
+        -:  429:
+        -:  430:template <class _CharT, class _Traits>
+        -:  431:basic_filebuf<_CharT, _Traits>::basic_filebuf(basic_filebuf&& __rhs) : basic_streambuf<_CharT, _Traits>(__rhs) {
+        -:  432:  if (__rhs.__extbuf_ == __rhs.__extbuf_min_) {
+        -:  433:    __extbuf_     = __extbuf_min_;
+        -:  434:    __extbufnext_ = __extbuf_ + (__rhs.__extbufnext_ - __rhs.__extbuf_);
+        -:  435:    __extbufend_  = __extbuf_ + (__rhs.__extbufend_ - __rhs.__extbuf_);
+        -:  436:  } else {
+        -:  437:    __extbuf_     = __rhs.__extbuf_;
+        -:  438:    __extbufnext_ = __rhs.__extbufnext_;
+        -:  439:    __extbufend_  = __rhs.__extbufend_;
+        -:  440:  }
+        -:  441:  __ebs_           = __rhs.__ebs_;
+        -:  442:  __intbuf_        = __rhs.__intbuf_;
+        -:  443:  __ibs_           = __rhs.__ibs_;
+        -:  444:  __file_          = __rhs.__file_;
+        -:  445:  __cv_            = __rhs.__cv_;
+        -:  446:  __st_            = __rhs.__st_;
+        -:  447:  __st_last_       = __rhs.__st_last_;
+        -:  448:  __om_            = __rhs.__om_;
+        -:  449:  __cm_            = __rhs.__cm_;
+        -:  450:  __owns_eb_       = __rhs.__owns_eb_;
+        -:  451:  __owns_ib_       = __rhs.__owns_ib_;
+        -:  452:  __always_noconv_ = __rhs.__always_noconv_;
+        -:  453:  if (__rhs.pbase()) {
+        -:  454:    if (__rhs.pbase() == __rhs.__intbuf_)
+        -:  455:      this->setp(__intbuf_, __intbuf_ + (__rhs.epptr() - __rhs.pbase()));
+        -:  456:    else
+        -:  457:      this->setp((char_type*)__extbuf_, (char_type*)__extbuf_ + (__rhs.epptr() - __rhs.pbase()));
+        -:  458:    this->__pbump(__rhs.pptr() - __rhs.pbase());
+        -:  459:  } else if (__rhs.eback()) {
+        -:  460:    if (__rhs.eback() == __rhs.__intbuf_)
+        -:  461:      this->setg(__intbuf_, __intbuf_ + (__rhs.gptr() - __rhs.eback()), __intbuf_ + (__rhs.egptr() - __rhs.eback()));
+        -:  462:    else
+        -:  463:      this->setg((char_type*)__extbuf_,
+        -:  464:                 (char_type*)__extbuf_ + (__rhs.gptr() - __rhs.eback()),
+        -:  465:                 (char_type*)__extbuf_ + (__rhs.egptr() - __rhs.eback()));
+        -:  466:  }
+        -:  467:  __rhs.__extbuf_     = nullptr;
+        -:  468:  __rhs.__extbufnext_ = nullptr;
+        -:  469:  __rhs.__extbufend_  = nullptr;
+        -:  470:  __rhs.__ebs_        = 0;
+        -:  471:  __rhs.__intbuf_     = 0;
+        -:  472:  __rhs.__ibs_        = 0;
+        -:  473:  __rhs.__file_       = nullptr;
+        -:  474:  __rhs.__st_         = state_type();
+        -:  475:  __rhs.__st_last_    = state_type();
+        -:  476:  __rhs.__om_         = 0;
+        -:  477:  __rhs.__cm_         = 0;
+        -:  478:  __rhs.__owns_eb_    = false;
+        -:  479:  __rhs.__owns_ib_    = false;
+        -:  480:  __rhs.setg(0, 0, 0);
+        -:  481:  __rhs.setp(0, 0);
+        -:  482:}
+        -:  483:
+        -:  484:template <class _CharT, class _Traits>
+        -:  485:inline basic_filebuf<_CharT, _Traits>& basic_filebuf<_CharT, _Traits>::operator=(basic_filebuf&& __rhs) {
+        -:  486:  close();
+        -:  487:  swap(__rhs);
+        -:  488:  return *this;
+        -:  489:}
+        -:  490:
+        -:  491:template <class _CharT, class _Traits>
+        -:  492:basic_filebuf<_CharT, _Traits>::~basic_filebuf() {
+        -:  493:#    if _LIBCPP_HAS_EXCEPTIONS
+        -:  494:  try {
+        -:  495:#    endif // _LIBCPP_HAS_EXCEPTIONS
+        -:  496:    close();
+        -:  497:#    if _LIBCPP_HAS_EXCEPTIONS
+        -:  498:  } catch (...) {
+        -:  499:  }
+        -:  500:#    endif // _LIBCPP_HAS_EXCEPTIONS
+        -:  501:  if (__owns_eb_)
+        -:  502:    delete[] __extbuf_;
+        -:  503:  if (__owns_ib_)
+        -:  504:    delete[] __intbuf_;
+        -:  505:}
+        -:  506:
+        -:  507:template <class _CharT, class _Traits>
+        -:  508:void basic_filebuf<_CharT, _Traits>::swap(basic_filebuf& __rhs) {
+        -:  509:  basic_streambuf<char_type, traits_type>::swap(__rhs);
+        -:  510:  if (__extbuf_ != __extbuf_min_ && __rhs.__extbuf_ != __rhs.__extbuf_min_) {
+        -:  511:    // Neither *this nor __rhs uses the small buffer, so we can simply swap the pointers.
+        -:  512:    std::swap(__extbuf_, __rhs.__extbuf_);
+        -:  513:    std::swap(__extbufnext_, __rhs.__extbufnext_);
+        -:  514:    std::swap(__extbufend_, __rhs.__extbufend_);
+        -:  515:  } else {
+        -:  516:    ptrdiff_t __ln = __extbufnext_ ? __extbufnext_ - __extbuf_ : 0;
+        -:  517:    ptrdiff_t __le = __extbufend_ ? __extbufend_ - __extbuf_ : 0;
+        -:  518:    ptrdiff_t __rn = __rhs.__extbufnext_ ? __rhs.__extbufnext_ - __rhs.__extbuf_ : 0;
+        -:  519:    ptrdiff_t __re = __rhs.__extbufend_ ? __rhs.__extbufend_ - __rhs.__extbuf_ : 0;
+        -:  520:    if (__extbuf_ == __extbuf_min_ && __rhs.__extbuf_ != __rhs.__extbuf_min_) {
+        -:  521:      // *this uses the small buffer, but __rhs doesn't.
+        -:  522:      __extbuf_       = __rhs.__extbuf_;
+        -:  523:      __rhs.__extbuf_ = __rhs.__extbuf_min_;
+        -:  524:      std::memmove(__rhs.__extbuf_min_, __extbuf_min_, sizeof(__extbuf_min_));
+        -:  525:    } else if (__extbuf_ != __extbuf_min_ && __rhs.__extbuf_ == __rhs.__extbuf_min_) {
+        -:  526:      // *this doesn't use the small buffer, but __rhs does.
+        -:  527:      __rhs.__extbuf_ = __extbuf_;
+        -:  528:      __extbuf_       = __extbuf_min_;
+        -:  529:      std::memmove(__extbuf_min_, __rhs.__extbuf_min_, sizeof(__extbuf_min_));
+        -:  530:    } else {
+        -:  531:      // Both *this and __rhs use the small buffer.
+        -:  532:      char __tmp[sizeof(__extbuf_min_)];
+        -:  533:      std::memmove(__tmp, __extbuf_min_, sizeof(__extbuf_min_));
+        -:  534:      std::memmove(__extbuf_min_, __rhs.__extbuf_min_, sizeof(__extbuf_min_));
+        -:  535:      std::memmove(__rhs.__extbuf_min_, __tmp, sizeof(__extbuf_min_));
+        -:  536:    }
+        -:  537:    __extbufnext_       = __extbuf_ + __rn;
+        -:  538:    __extbufend_        = __extbuf_ + __re;
+        -:  539:    __rhs.__extbufnext_ = __rhs.__extbuf_ + __ln;
+        -:  540:    __rhs.__extbufend_  = __rhs.__extbuf_ + __le;
+        -:  541:  }
+        -:  542:  std::swap(__ebs_, __rhs.__ebs_);
+        -:  543:  std::swap(__intbuf_, __rhs.__intbuf_);
+        -:  544:  std::swap(__ibs_, __rhs.__ibs_);
+        -:  545:  std::swap(__file_, __rhs.__file_);
+        -:  546:  std::swap(__cv_, __rhs.__cv_);
+        -:  547:  std::swap(__st_, __rhs.__st_);
+        -:  548:  std::swap(__st_last_, __rhs.__st_last_);
+        -:  549:  std::swap(__om_, __rhs.__om_);
+        -:  550:  std::swap(__cm_, __rhs.__cm_);
+        -:  551:  std::swap(__owns_eb_, __rhs.__owns_eb_);
+        -:  552:  std::swap(__owns_ib_, __rhs.__owns_ib_);
+        -:  553:  std::swap(__always_noconv_, __rhs.__always_noconv_);
+        -:  554:  if (this->eback() == (char_type*)__rhs.__extbuf_min_) {
+        -:  555:    ptrdiff_t __n = this->gptr() - this->eback();
+        -:  556:    ptrdiff_t __e = this->egptr() - this->eback();
+        -:  557:    this->setg((char_type*)__extbuf_min_, (char_type*)__extbuf_min_ + __n, (char_type*)__extbuf_min_ + __e);
+        -:  558:  } else if (this->pbase() == (char_type*)__rhs.__extbuf_min_) {
+        -:  559:    ptrdiff_t __n = this->pptr() - this->pbase();
+        -:  560:    ptrdiff_t __e = this->epptr() - this->pbase();
+        -:  561:    this->setp((char_type*)__extbuf_min_, (char_type*)__extbuf_min_ + __e);
+        -:  562:    this->__pbump(__n);
+        -:  563:  }
+        -:  564:  if (__rhs.eback() == (char_type*)__extbuf_min_) {
+        -:  565:    ptrdiff_t __n = __rhs.gptr() - __rhs.eback();
+        -:  566:    ptrdiff_t __e = __rhs.egptr() - __rhs.eback();
+        -:  567:    __rhs.setg(
+        -:  568:        (char_type*)__rhs.__extbuf_min_, (char_type*)__rhs.__extbuf_min_ + __n, (char_type*)__rhs.__extbuf_min_ + __e);
+        -:  569:  } else if (__rhs.pbase() == (char_type*)__extbuf_min_) {
+        -:  570:    ptrdiff_t __n = __rhs.pptr() - __rhs.pbase();
+        -:  571:    ptrdiff_t __e = __rhs.epptr() - __rhs.pbase();
+        -:  572:    __rhs.setp((char_type*)__rhs.__extbuf_min_, (char_type*)__rhs.__extbuf_min_ + __e);
+        -:  573:    __rhs.__pbump(__n);
+        -:  574:  }
+        -:  575:}
+        -:  576:
+        -:  577:template <class _CharT, class _Traits>
+        -:  578:inline _LIBCPP_HIDE_FROM_ABI void swap(basic_filebuf<_CharT, _Traits>& __x, basic_filebuf<_CharT, _Traits>& __y) {
+        -:  579:  __x.swap(__y);
+        -:  580:}
+        -:  581:
+        -:  582:template <class _CharT, class _Traits>
+        -:  583:inline bool basic_filebuf<_CharT, _Traits>::is_open() const {
+        -:  584:  return __file_ != nullptr;
+        -:  585:}
+        -:  586:
+        -:  587:template <class _CharT, class _Traits>
+        -:  588:const char* basic_filebuf<_CharT, _Traits>::__make_mdstring(ios_base::openmode __mode) _NOEXCEPT {
+        -:  589:  switch (__mode & ~ios_base::ate) {
+        -:  590:  case ios_base::out:
+        -:  591:  case ios_base::out | ios_base::trunc:
+        -:  592:    return "w" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  593:  case ios_base::out | ios_base::app:
+        -:  594:  case ios_base::app:
+        -:  595:    return "a" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  596:  case ios_base::in:
+        -:  597:    return "r" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  598:  case ios_base::in | ios_base::out:
+        -:  599:    return "r+" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  600:  case ios_base::in | ios_base::out | ios_base::trunc:
+        -:  601:    return "w+" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  602:  case ios_base::in | ios_base::out | ios_base::app:
+        -:  603:  case ios_base::in | ios_base::app:
+        -:  604:    return "a+" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  605:  case ios_base::out | ios_base::binary:
+        -:  606:  case ios_base::out | ios_base::trunc | ios_base::binary:
+        -:  607:    return "wb" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  608:  case ios_base::out | ios_base::app | ios_base::binary:
+        -:  609:  case ios_base::app | ios_base::binary:
+        -:  610:    return "ab" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  611:  case ios_base::in | ios_base::binary:
+        -:  612:    return "rb" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  613:  case ios_base::in | ios_base::out | ios_base::binary:
+        -:  614:    return "r+b" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  615:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::binary:
+        -:  616:    return "w+b" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  617:  case ios_base::in | ios_base::out | ios_base::app | ios_base::binary:
+        -:  618:  case ios_base::in | ios_base::app | ios_base::binary:
+        -:  619:    return "a+b" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  620:#    if _LIBCPP_STD_VER >= 23
+        -:  621:  case ios_base::out | ios_base::noreplace:
+        -:  622:  case ios_base::out | ios_base::trunc | ios_base::noreplace:
+        -:  623:    return "wx" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  624:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::noreplace:
+        -:  625:    return "w+x" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  626:  case ios_base::out | ios_base::binary | ios_base::noreplace:
+        -:  627:  case ios_base::out | ios_base::trunc | ios_base::binary | ios_base::noreplace:
+        -:  628:    return "wbx" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  629:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::binary | ios_base::noreplace:
+        -:  630:    return "w+bx" _LIBCPP_FOPEN_CLOEXEC_MODE;
+        -:  631:#    endif // _LIBCPP_STD_VER >= 23
+        -:  632:  default:
+        -:  633:    return nullptr;
+        -:  634:  }
+        -:  635:  __libcpp_unreachable();
+        -:  636:}
+        -:  637:
+        -:  638:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -:  639:template <class _CharT, class _Traits>
+        -:  640:const wchar_t* basic_filebuf<_CharT, _Traits>::__make_mdwstring(ios_base::openmode __mode) _NOEXCEPT {
+        -:  641:  switch (__mode & ~ios_base::ate) {
+        -:  642:  case ios_base::out:
+        -:  643:  case ios_base::out | ios_base::trunc:
+        -:  644:    return L"w";
+        -:  645:  case ios_base::out | ios_base::app:
+        -:  646:  case ios_base::app:
+        -:  647:    return L"a";
+        -:  648:  case ios_base::in:
+        -:  649:    return L"r";
+        -:  650:  case ios_base::in | ios_base::out:
+        -:  651:    return L"r+";
+        -:  652:  case ios_base::in | ios_base::out | ios_base::trunc:
+        -:  653:    return L"w+";
+        -:  654:  case ios_base::in | ios_base::out | ios_base::app:
+        -:  655:  case ios_base::in | ios_base::app:
+        -:  656:    return L"a+";
+        -:  657:  case ios_base::out | ios_base::binary:
+        -:  658:  case ios_base::out | ios_base::trunc | ios_base::binary:
+        -:  659:    return L"wb";
+        -:  660:  case ios_base::out | ios_base::app | ios_base::binary:
+        -:  661:  case ios_base::app | ios_base::binary:
+        -:  662:    return L"ab";
+        -:  663:  case ios_base::in | ios_base::binary:
+        -:  664:    return L"rb";
+        -:  665:  case ios_base::in | ios_base::out | ios_base::binary:
+        -:  666:    return L"r+b";
+        -:  667:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::binary:
+        -:  668:    return L"w+b";
+        -:  669:  case ios_base::in | ios_base::out | ios_base::app | ios_base::binary:
+        -:  670:  case ios_base::in | ios_base::app | ios_base::binary:
+        -:  671:    return L"a+b";
+        -:  672:#      if _LIBCPP_STD_VER >= 23
+        -:  673:  case ios_base::out | ios_base::noreplace:
+        -:  674:  case ios_base::out | ios_base::trunc | ios_base::noreplace:
+        -:  675:    return L"wx";
+        -:  676:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::noreplace:
+        -:  677:    return L"w+x";
+        -:  678:  case ios_base::out | ios_base::binary | ios_base::noreplace:
+        -:  679:  case ios_base::out | ios_base::trunc | ios_base::binary | ios_base::noreplace:
+        -:  680:    return L"wbx";
+        -:  681:  case ios_base::in | ios_base::out | ios_base::trunc | ios_base::binary | ios_base::noreplace:
+        -:  682:    return L"w+bx";
+        -:  683:#      endif // _LIBCPP_STD_VER >= 23
+        -:  684:  default:
+        -:  685:    return nullptr;
+        -:  686:  }
+        -:  687:  __libcpp_unreachable();
+        -:  688:}
+        -:  689:#    endif
+        -:  690:
+        -:  691:template <class _CharT, class _Traits>
+        -:  692:basic_filebuf<_CharT, _Traits>* basic_filebuf<_CharT, _Traits>::open(const char* __s, ios_base::openmode __mode) {
+        -:  693:  if (__file_)
+        -:  694:    return nullptr;
+        -:  695:  const char* __mdstr = __make_mdstring(__mode);
+        -:  696:  if (!__mdstr)
+        -:  697:    return nullptr;
+        -:  698:
+        -:  699:  return __do_open(fopen(__s, __mdstr), __mode);
+        -:  700:}
+        -:  701:
+        -:  702:template <class _CharT, class _Traits>
+        -:  703:inline basic_filebuf<_CharT, _Traits>* basic_filebuf<_CharT, _Traits>::__open(int __fd, ios_base::openmode __mode) {
+        -:  704:  if (__file_)
+        -:  705:    return nullptr;
+        -:  706:  const char* __mdstr = __make_mdstring(__mode);
+        -:  707:  if (!__mdstr)
+        -:  708:    return nullptr;
+        -:  709:
+        -:  710:  return __do_open(fdopen(__fd, __mdstr), __mode);
+        -:  711:}
+        -:  712:
+        -:  713:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -:  714:// This is basically the same as the char* overload except that it uses _wfopen
+        -:  715:// and long mode strings.
+        -:  716:template <class _CharT, class _Traits>
+        -:  717:basic_filebuf<_CharT, _Traits>* basic_filebuf<_CharT, _Traits>::open(const wchar_t* __s, ios_base::openmode __mode) {
+        -:  718:  if (__file_)
+        -:  719:    return nullptr;
+        -:  720:  const wchar_t* __mdstr = __make_mdwstring(__mode);
+        -:  721:  if (!__mdstr)
+        -:  722:    return nullptr;
+        -:  723:
+        -:  724:  return __do_open(_wfopen(__s, __mdstr), __mode);
+        -:  725:}
+        -:  726:#    endif
+        -:  727:
+        -:  728:template <class _CharT, class _Traits>
+        -:  729:inline basic_filebuf<_CharT, _Traits>*
+    #####:  730:basic_filebuf<_CharT, _Traits>::open(const string& __s, ios_base::openmode __mode) {
+    #####:  731:  return open(__s.c_str(), __mode);
+        -:  732:}
+        -:  733:
+        -:  734:template <class _CharT, class _Traits>
+        -:  735:basic_filebuf<_CharT, _Traits>* basic_filebuf<_CharT, _Traits>::close() {
+        -:  736:  basic_filebuf<_CharT, _Traits>* __rt = nullptr;
+        -:  737:  if (__file_) {
+        -:  738:    __rt = this;
+        -:  739:    unique_ptr<FILE, int (*)(FILE*)> __h(__file_, fclose);
+        -:  740:    if (sync())
+        -:  741:      __rt = nullptr;
+        -:  742:    if (fclose(__h.release()))
+        -:  743:      __rt = nullptr;
+        -:  744:    __file_ = nullptr;
+        -:  745:    setbuf(0, 0);
+        -:  746:  }
+        -:  747:  return __rt;
+        -:  748:}
+        -:  749:
+        -:  750:template <class _CharT, class _Traits>
+        -:  751:typename basic_filebuf<_CharT, _Traits>::int_type basic_filebuf<_CharT, _Traits>::underflow() {
+        -:  752:  if (__file_ == nullptr)
+        -:  753:    return traits_type::eof();
+        -:  754:  bool __initial = __read_mode();
+        -:  755:  char_type __1buf;
+        -:  756:  if (this->gptr() == nullptr)
+        -:  757:    this->setg(&__1buf, &__1buf + 1, &__1buf + 1);
+        -:  758:  const size_t __unget_sz = __initial ? 0 : std::min<size_t>((this->egptr() - this->eback()) / 2, 4);
+        -:  759:  int_type __c            = traits_type::eof();
+        -:  760:  if (this->gptr() == this->egptr()) {
+        -:  761:    std::memmove(this->eback(), this->egptr() - __unget_sz, __unget_sz * sizeof(char_type));
+        -:  762:    if (__always_noconv_) {
+        -:  763:      size_t __nmemb = static_cast<size_t>(this->egptr() - this->eback() - __unget_sz);
+        -:  764:      __nmemb        = ::fread(this->eback() + __unget_sz, 1, __nmemb, __file_);
+        -:  765:      if (__nmemb != 0) {
+        -:  766:        this->setg(this->eback(), this->eback() + __unget_sz, this->eback() + __unget_sz + __nmemb);
+        -:  767:        __c = traits_type::to_int_type(*this->gptr());
+        -:  768:      }
+        -:  769:    } else {
+        -:  770:      if (__extbufend_ != __extbufnext_) {
+        -:  771:        _LIBCPP_ASSERT_NON_NULL(__extbufnext_ != nullptr, "underflow moving from nullptr");
+        -:  772:        _LIBCPP_ASSERT_NON_NULL(__extbuf_ != nullptr, "underflow moving into nullptr");
+        -:  773:        std::memmove(__extbuf_, __extbufnext_, __extbufend_ - __extbufnext_);
+        -:  774:      }
+        -:  775:      __extbufnext_ = __extbuf_ + (__extbufend_ - __extbufnext_);
+        -:  776:      __extbufend_  = __extbuf_ + (__extbuf_ == __extbuf_min_ ? sizeof(__extbuf_min_) : __ebs_);
+        -:  777:      size_t __nmemb =
+        -:  778:          std::min(static_cast<size_t>(__ibs_ - __unget_sz), static_cast<size_t>(__extbufend_ - __extbufnext_));
+        -:  779:      codecvt_base::result __r;
+        -:  780:      __st_last_  = __st_;
+        -:  781:      size_t __nr = fread((void*)const_cast<char*>(__extbufnext_), 1, __nmemb, __file_);
+        -:  782:      if (__nr != 0) {
+        -:  783:        if (!__cv_)
+        -:  784:          __throw_bad_cast();
+        -:  785:
+        -:  786:        __extbufend_ = __extbufnext_ + __nr;
+        -:  787:        char_type* __inext;
+        -:  788:        __r = __cv_->in(
+        -:  789:            __st_, __extbuf_, __extbufend_, __extbufnext_, this->eback() + __unget_sz, this->eback() + __ibs_, __inext);
+        -:  790:        if (__r == codecvt_base::noconv) {
+        -:  791:          this->setg((char_type*)__extbuf_, (char_type*)__extbuf_, (char_type*)const_cast<char*>(__extbufend_));
+        -:  792:          __c = traits_type::to_int_type(*this->gptr());
+        -:  793:        } else if (__inext != this->eback() + __unget_sz) {
+        -:  794:          this->setg(this->eback(), this->eback() + __unget_sz, __inext);
+        -:  795:          __c = traits_type::to_int_type(*this->gptr());
+        -:  796:        }
+        -:  797:      }
+        -:  798:    }
+        -:  799:  } else
+        -:  800:    __c = traits_type::to_int_type(*this->gptr());
+        -:  801:  if (this->eback() == &__1buf)
+        -:  802:    this->setg(nullptr, nullptr, nullptr);
+        -:  803:  return __c;
+        -:  804:}
+        -:  805:
+        -:  806:template <class _CharT, class _Traits>
+        -:  807:typename basic_filebuf<_CharT, _Traits>::int_type basic_filebuf<_CharT, _Traits>::pbackfail(int_type __c) {
+        -:  808:  if (__file_ && this->eback() < this->gptr()) {
+        -:  809:    if (traits_type::eq_int_type(__c, traits_type::eof())) {
+        -:  810:      this->gbump(-1);
+        -:  811:      return traits_type::not_eof(__c);
+        -:  812:    }
+        -:  813:    if ((__om_ & ios_base::out) || traits_type::eq(traits_type::to_char_type(__c), this->gptr()[-1])) {
+        -:  814:      this->gbump(-1);
+        -:  815:      *this->gptr() = traits_type::to_char_type(__c);
+        -:  816:      return __c;
+        -:  817:    }
+        -:  818:  }
+        -:  819:  return traits_type::eof();
+        -:  820:}
+        -:  821:
+        -:  822:template <class _CharT, class _Traits>
+        -:  823:typename basic_filebuf<_CharT, _Traits>::int_type basic_filebuf<_CharT, _Traits>::overflow(int_type __c) {
+        -:  824:  if (__file_ == nullptr)
+        -:  825:    return traits_type::eof();
+        -:  826:  __write_mode();
+        -:  827:  char_type __1buf;
+        -:  828:  char_type* __pb_save  = this->pbase();
+        -:  829:  char_type* __epb_save = this->epptr();
+        -:  830:  if (!traits_type::eq_int_type(__c, traits_type::eof())) {
+        -:  831:    if (this->pptr() == nullptr)
+        -:  832:      this->setp(&__1buf, &__1buf + 1);
+        -:  833:    *this->pptr() = traits_type::to_char_type(__c);
+        -:  834:    this->pbump(1);
+        -:  835:  }
+        -:  836:  if (this->pptr() != this->pbase()) {
+        -:  837:    if (__always_noconv_) {
+        -:  838:      size_t __nmemb = static_cast<size_t>(this->pptr() - this->pbase());
+        -:  839:      if (std::fwrite(this->pbase(), sizeof(char_type), __nmemb, __file_) != __nmemb)
+        -:  840:        return traits_type::eof();
+        -:  841:    } else {
+        -:  842:      char* __extbe = __extbuf_;
+        -:  843:      codecvt_base::result __r;
+        -:  844:      do {
+        -:  845:        if (!__cv_)
+        -:  846:          __throw_bad_cast();
+        -:  847:
+        -:  848:        const char_type* __e;
+        -:  849:        __r = __cv_->out(__st_, this->pbase(), this->pptr(), __e, __extbuf_, __extbuf_ + __ebs_, __extbe);
+        -:  850:        if (__e == this->pbase())
+        -:  851:          return traits_type::eof();
+        -:  852:        if (__r == codecvt_base::noconv) {
+        -:  853:          size_t __nmemb = static_cast<size_t>(this->pptr() - this->pbase());
+        -:  854:          if (std::fwrite(this->pbase(), 1, __nmemb, __file_) != __nmemb)
+        -:  855:            return traits_type::eof();
+        -:  856:        } else if (__r == codecvt_base::ok || __r == codecvt_base::partial) {
+        -:  857:          size_t __nmemb = static_cast<size_t>(__extbe - __extbuf_);
+        -:  858:          if (fwrite(__extbuf_, 1, __nmemb, __file_) != __nmemb)
+        -:  859:            return traits_type::eof();
+        -:  860:          if (__r == codecvt_base::partial) {
+        -:  861:            this->setp(const_cast<char_type*>(__e), this->pptr());
+        -:  862:            this->__pbump(this->epptr() - this->pbase());
+        -:  863:          }
+        -:  864:        } else
+        -:  865:          return traits_type::eof();
+        -:  866:      } while (__r == codecvt_base::partial);
+        -:  867:    }
+        -:  868:    this->setp(__pb_save, __epb_save);
+        -:  869:  }
+        -:  870:  return traits_type::not_eof(__c);
+        -:  871:}
+        -:  872:
+        -:  873:template <class _CharT, class _Traits>
+        -:  874:basic_streambuf<_CharT, _Traits>* basic_filebuf<_CharT, _Traits>::setbuf(char_type* __s, streamsize __n) {
+        -:  875:  this->setg(nullptr, nullptr, nullptr);
+        -:  876:  this->setp(nullptr, nullptr);
+        -:  877:  __request_unbuffered_mode(__s, __n);
+        -:  878:  if (__owns_eb_)
+        -:  879:    delete[] __extbuf_;
+        -:  880:  if (__owns_ib_)
+        -:  881:    delete[] __intbuf_;
+        -:  882:  __ebs_ = __n;
+        -:  883:  if (__ebs_ > sizeof(__extbuf_min_)) {
+        -:  884:    if (__always_noconv_ && __s) {
+        -:  885:      __extbuf_  = (char*)__s;
+        -:  886:      __owns_eb_ = false;
+        -:  887:    } else {
+        -:  888:      __extbuf_  = new char[__ebs_];
+        -:  889:      __owns_eb_ = true;
+        -:  890:    }
+        -:  891:  } else {
+        -:  892:    __extbuf_  = __extbuf_min_;
+        -:  893:    __ebs_     = sizeof(__extbuf_min_);
+        -:  894:    __owns_eb_ = false;
+        -:  895:  }
+        -:  896:  if (!__always_noconv_) {
+        -:  897:    __ibs_ = max<streamsize>(__n, sizeof(__extbuf_min_));
+        -:  898:    if (__s && __ibs_ > sizeof(__extbuf_min_)) {
+        -:  899:      __intbuf_  = __s;
+        -:  900:      __owns_ib_ = false;
+        -:  901:    } else {
+        -:  902:      __intbuf_  = new char_type[__ibs_];
+        -:  903:      __owns_ib_ = true;
+        -:  904:    }
+        -:  905:  } else {
+        -:  906:    __ibs_     = 0;
+        -:  907:    __intbuf_  = nullptr;
+        -:  908:    __owns_ib_ = false;
+        -:  909:  }
+        -:  910:  return this;
+        -:  911:}
+        -:  912:
+        -:  913:template <class _CharT, class _Traits>
+        -:  914:typename basic_filebuf<_CharT, _Traits>::pos_type
+        -:  915:basic_filebuf<_CharT, _Traits>::seekoff(off_type __off, ios_base::seekdir __way, ios_base::openmode) {
+        -:  916:  if (!__cv_)
+        -:  917:    __throw_bad_cast();
+        -:  918:
+        -:  919:  int __width = __cv_->encoding();
+        -:  920:  if (__file_ == nullptr || (__width <= 0 && __off != 0) || sync())
+        -:  921:    return pos_type(off_type(-1));
+        -:  922:  // __width > 0 || __off == 0
+        -:  923:  int __whence;
+        -:  924:  switch (__way) {
+        -:  925:  case ios_base::beg:
+        -:  926:    __whence = SEEK_SET;
+        -:  927:    break;
+        -:  928:  case ios_base::cur:
+        -:  929:    __whence = SEEK_CUR;
+        -:  930:    break;
+        -:  931:  case ios_base::end:
+        -:  932:    __whence = SEEK_END;
+        -:  933:    break;
+        -:  934:  default:
+        -:  935:    return pos_type(off_type(-1));
+        -:  936:  }
+        -:  937:  if (__fseek(__file_, __width > 0 ? __width * __off : 0, __whence))
+        -:  938:    return pos_type(off_type(-1));
+        -:  939:  pos_type __r = __ftell(__file_);
+        -:  940:  __r.state(__st_);
+        -:  941:  return __r;
+        -:  942:}
+        -:  943:
+        -:  944:template <class _CharT, class _Traits>
+        -:  945:int basic_filebuf<_CharT, _Traits>::__fseek(FILE* __file, pos_type __offset, int __whence) {
+        -:  946:#    if defined(_LIBCPP_MSVCRT_LIKE)
+        -:  947:  return _fseeki64(__file, __offset, __whence);
+        -:  948:#    elif defined(_NEWLIB_VERSION)
+        -:  949:  return fseek(__file, __offset, __whence);
+        -:  950:#    else
+        -:  951:  return ::fseeko(__file, __offset, __whence);
+        -:  952:#    endif
+        -:  953:}
+        -:  954:
+        -:  955:template <class _CharT, class _Traits>
+        -:  956:typename basic_filebuf<_CharT, _Traits>::pos_type basic_filebuf<_CharT, _Traits>::__ftell(FILE* __file) {
+        -:  957:#    if defined(_LIBCPP_MSVCRT_LIKE)
+        -:  958:  return _ftelli64(__file);
+        -:  959:#    elif defined(_NEWLIB_VERSION)
+        -:  960:  return ftell(__file);
+        -:  961:#    else
+        -:  962:  return ftello(__file);
+        -:  963:#    endif
+        -:  964:}
+        -:  965:
+        -:  966:template <class _CharT, class _Traits>
+        -:  967:typename basic_filebuf<_CharT, _Traits>::pos_type
+        -:  968:basic_filebuf<_CharT, _Traits>::seekpos(pos_type __sp, ios_base::openmode) {
+        -:  969:  if (__file_ == nullptr || sync())
+        -:  970:    return pos_type(off_type(-1));
+        -:  971:  if (__fseek(__file_, __sp, SEEK_SET))
+        -:  972:    return pos_type(off_type(-1));
+        -:  973:  __st_ = __sp.state();
+        -:  974:  return __sp;
+        -:  975:}
+        -:  976:
+        -:  977:template <class _CharT, class _Traits>
+        -:  978:int basic_filebuf<_CharT, _Traits>::sync() {
+        -:  979:  if (__file_ == nullptr)
+        -:  980:    return 0;
+        -:  981:  if (!__cv_)
+        -:  982:    __throw_bad_cast();
+        -:  983:
+        -:  984:  if (__cm_ & ios_base::out) {
+        -:  985:    if (this->pptr() != this->pbase())
+        -:  986:      if (overflow() == traits_type::eof())
+        -:  987:        return -1;
+        -:  988:    codecvt_base::result __r;
+        -:  989:    do {
+        -:  990:      char* __extbe;
+        -:  991:      __r            = __cv_->unshift(__st_, __extbuf_, __extbuf_ + __ebs_, __extbe);
+        -:  992:      size_t __nmemb = static_cast<size_t>(__extbe - __extbuf_);
+        -:  993:      if (fwrite(__extbuf_, 1, __nmemb, __file_) != __nmemb)
+        -:  994:        return -1;
+        -:  995:    } while (__r == codecvt_base::partial);
+        -:  996:    if (__r == codecvt_base::error)
+        -:  997:      return -1;
+        -:  998:    if (fflush(__file_))
+        -:  999:      return -1;
+        -: 1000:  } else if (__cm_ & ios_base::in) {
+        -: 1001:    off_type __c;
+        -: 1002:    state_type __state = __st_last_;
+        -: 1003:    bool __update_st   = false;
+        -: 1004:    if (__always_noconv_)
+        -: 1005:      __c = this->egptr() - this->gptr();
+        -: 1006:    else {
+        -: 1007:      int __width = __cv_->encoding();
+        -: 1008:      __c         = __extbufend_ - __extbufnext_;
+        -: 1009:      if (__width > 0)
+        -: 1010:        __c += __width * (this->egptr() - this->gptr());
+        -: 1011:      else {
+        -: 1012:        if (this->gptr() != this->egptr()) {
+        -: 1013:          const int __off = __cv_->length(__state, __extbuf_, __extbufnext_, this->gptr() - this->eback());
+        -: 1014:          __c += __extbufnext_ - __extbuf_ - __off;
+        -: 1015:          __update_st = true;
+        -: 1016:        }
+        -: 1017:      }
+        -: 1018:    }
+        -: 1019:    if (__fseek(__file_, -__c, SEEK_CUR))
+        -: 1020:      return -1;
+        -: 1021:    if (__update_st)
+        -: 1022:      __st_ = __state;
+        -: 1023:    __extbufnext_ = __extbufend_ = __extbuf_;
+        -: 1024:    this->setg(nullptr, nullptr, nullptr);
+        -: 1025:    __cm_ = 0;
+        -: 1026:  }
+        -: 1027:  return 0;
+        -: 1028:}
+        -: 1029:
+        -: 1030:template <class _CharT, class _Traits>
+        -: 1031:void basic_filebuf<_CharT, _Traits>::imbue(const locale& __loc) {
+        -: 1032:  sync();
+        -: 1033:  __cv_            = &std::use_facet<codecvt<char_type, char, state_type> >(__loc);
+        -: 1034:  bool __old_anc   = __always_noconv_;
+        -: 1035:  __always_noconv_ = __cv_->always_noconv();
+        -: 1036:  if (__old_anc != __always_noconv_) {
+        -: 1037:    this->setg(nullptr, nullptr, nullptr);
+        -: 1038:    this->setp(nullptr, nullptr);
+        -: 1039:    // invariant, char_type is char, else we couldn't get here
+        -: 1040:    if (__always_noconv_) // need to dump __intbuf_
+        -: 1041:    {
+        -: 1042:      if (__owns_eb_)
+        -: 1043:        delete[] __extbuf_;
+        -: 1044:      __owns_eb_ = __owns_ib_;
+        -: 1045:      __ebs_     = __ibs_;
+        -: 1046:      __extbuf_  = (char*)__intbuf_;
+        -: 1047:      __ibs_     = 0;
+        -: 1048:      __intbuf_  = nullptr;
+        -: 1049:      __owns_ib_ = false;
+        -: 1050:    } else // need to obtain an __intbuf_.
+        -: 1051:    {      // If __extbuf_ is user-supplied, use it, else new __intbuf_
+        -: 1052:      if (!__owns_eb_ && __extbuf_ != __extbuf_min_) {
+        -: 1053:        __ibs_     = __ebs_;
+        -: 1054:        __intbuf_  = (char_type*)__extbuf_;
+        -: 1055:        __owns_ib_ = false;
+        -: 1056:        __extbuf_  = new char[__ebs_];
+        -: 1057:        __owns_eb_ = true;
+        -: 1058:      } else {
+        -: 1059:        __ibs_     = __ebs_;
+        -: 1060:        __intbuf_  = new char_type[__ibs_];
+        -: 1061:        __owns_ib_ = true;
+        -: 1062:      }
+        -: 1063:    }
+        -: 1064:  }
+        -: 1065:}
+        -: 1066:
+        -: 1067:template <class _CharT, class _Traits>
+        -: 1068:bool basic_filebuf<_CharT, _Traits>::__read_mode() {
+        -: 1069:  if (!(__cm_ & ios_base::in)) {
+        -: 1070:    this->setp(nullptr, nullptr);
+        -: 1071:    if (__always_noconv_)
+        -: 1072:      this->setg((char_type*)__extbuf_, (char_type*)__extbuf_ + __ebs_, (char_type*)__extbuf_ + __ebs_);
+        -: 1073:    else
+        -: 1074:      this->setg(__intbuf_, __intbuf_ + __ibs_, __intbuf_ + __ibs_);
+        -: 1075:    __cm_ = ios_base::in;
+        -: 1076:    return true;
+        -: 1077:  }
+        -: 1078:  return false;
+        -: 1079:}
+        -: 1080:
+        -: 1081:template <class _CharT, class _Traits>
+        -: 1082:void basic_filebuf<_CharT, _Traits>::__write_mode() {
+        -: 1083:  if (!(__cm_ & ios_base::out)) {
+        -: 1084:    this->setg(nullptr, nullptr, nullptr);
+        -: 1085:    if (__ebs_ > sizeof(__extbuf_min_)) {
+        -: 1086:      if (__always_noconv_)
+        -: 1087:        this->setp((char_type*)__extbuf_, (char_type*)__extbuf_ + (__ebs_ - 1));
+        -: 1088:      else
+        -: 1089:        this->setp(__intbuf_, __intbuf_ + (__ibs_ - 1));
+        -: 1090:    } else
+        -: 1091:      this->setp(nullptr, nullptr);
+        -: 1092:    __cm_ = ios_base::out;
+        -: 1093:  }
+        -: 1094:}
+        -: 1095:
+        -: 1096:// basic_ifstream
+        -: 1097:
+        -: 1098:template <class _CharT, class _Traits>
+        -: 1099:class _LIBCPP_TEMPLATE_VIS basic_ifstream : public basic_istream<_CharT, _Traits> {
+        -: 1100:public:
+        -: 1101:  typedef _CharT char_type;
+        -: 1102:  typedef _Traits traits_type;
+        -: 1103:  typedef typename traits_type::int_type int_type;
+        -: 1104:  typedef typename traits_type::pos_type pos_type;
+        -: 1105:  typedef typename traits_type::off_type off_type;
+        -: 1106:#    if _LIBCPP_STD_VER >= 26
+        -: 1107:  using native_handle_type = typename basic_filebuf<_CharT, _Traits>::native_handle_type;
+        -: 1108:#    endif
+        -: 1109:
+        -: 1110:  _LIBCPP_HIDE_FROM_ABI basic_ifstream();
+        -: 1111:  _LIBCPP_HIDE_FROM_ABI explicit basic_ifstream(const char* __s, ios_base::openmode __mode = ios_base::in);
+        -: 1112:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1113:  _LIBCPP_HIDE_FROM_ABI explicit basic_ifstream(const wchar_t* __s, ios_base::openmode __mode = ios_base::in);
+        -: 1114:#    endif
+        -: 1115:  _LIBCPP_HIDE_FROM_ABI explicit basic_ifstream(const string& __s, ios_base::openmode __mode = ios_base::in);
+        -: 1116:#    if _LIBCPP_STD_VER >= 17
+        -: 1117:  template <class _Tp, class = enable_if_t<is_same_v<_Tp, filesystem::path>>>
+        -: 1118:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY
+        -: 1119:      _LIBCPP_HIDE_FROM_ABI explicit basic_ifstream(const _Tp& __p, ios_base::openmode __mode = ios_base::in)
+        -: 1120:      : basic_ifstream(__p.c_str(), __mode) {}
+        -: 1121:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1122:  _LIBCPP_HIDE_FROM_ABI basic_ifstream(basic_ifstream&& __rhs);
+        -: 1123:  _LIBCPP_HIDE_FROM_ABI basic_ifstream& operator=(basic_ifstream&& __rhs);
+        -: 1124:  _LIBCPP_HIDE_FROM_ABI void swap(basic_ifstream& __rhs);
+        -: 1125:
+        -: 1126:  _LIBCPP_HIDE_FROM_ABI basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -: 1127:#    if _LIBCPP_STD_VER >= 26
+        -: 1128:  _LIBCPP_HIDE_FROM_ABI native_handle_type native_handle() const noexcept { return rdbuf()->native_handle(); }
+        -: 1129:#    endif
+        -: 1130:  _LIBCPP_HIDE_FROM_ABI bool is_open() const;
+        -: 1131:  void open(const char* __s, ios_base::openmode __mode = ios_base::in);
+        -: 1132:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1133:  void open(const wchar_t* __s, ios_base::openmode __mode = ios_base::in);
+        -: 1134:#    endif
+        -: 1135:  void open(const string& __s, ios_base::openmode __mode = ios_base::in);
+        -: 1136:#    if _LIBCPP_STD_VER >= 17
+        -: 1137:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY _LIBCPP_HIDE_FROM_ABI void
+        -: 1138:  open(const filesystem::path& __p, ios_base::openmode __mode = ios_base::in) {
+        -: 1139:    return open(__p.c_str(), __mode);
+        -: 1140:  }
+        -: 1141:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1142:
+        -: 1143:  _LIBCPP_HIDE_FROM_ABI void __open(int __fd, ios_base::openmode __mode);
+        -: 1144:  _LIBCPP_HIDE_FROM_ABI void close();
+        -: 1145:
+        -: 1146:private:
+        -: 1147:  basic_filebuf<char_type, traits_type> __sb_;
+        -: 1148:};
+        -: 1149:
+        -: 1150:template <class _CharT, class _Traits>
+        -: 1151:inline basic_ifstream<_CharT, _Traits>::basic_ifstream()
+        -: 1152:    : basic_istream<char_type, traits_type>(std::addressof(__sb_)) {}
+        -: 1153:
+        -: 1154:template <class _CharT, class _Traits>
+        -: 1155:inline basic_ifstream<_CharT, _Traits>::basic_ifstream(const char* __s, ios_base::openmode __mode)
+        -: 1156:    : basic_istream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1157:  if (__sb_.open(__s, __mode | ios_base::in) == nullptr)
+        -: 1158:    this->setstate(ios_base::failbit);
+        -: 1159:}
+        -: 1160:
+        -: 1161:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1162:template <class _CharT, class _Traits>
+        -: 1163:inline basic_ifstream<_CharT, _Traits>::basic_ifstream(const wchar_t* __s, ios_base::openmode __mode)
+        -: 1164:    : basic_istream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1165:  if (__sb_.open(__s, __mode | ios_base::in) == nullptr)
+        -: 1166:    this->setstate(ios_base::failbit);
+        -: 1167:}
+        -: 1168:#    endif
+        -: 1169:
+        -: 1170:// extension
+        -: 1171:template <class _CharT, class _Traits>
+    #####: 1172:inline basic_ifstream<_CharT, _Traits>::basic_ifstream(const string& __s, ios_base::openmode __mode)
+    #####: 1173:    : basic_istream<char_type, traits_type>(std::addressof(__sb_)) {
+    #####: 1174:  if (__sb_.open(__s, __mode | ios_base::in) == nullptr)
+    #####: 1175:    this->setstate(ios_base::failbit);
+    #####: 1176:}
+        -: 1177:
+        -: 1178:template <class _CharT, class _Traits>
+        -: 1179:inline basic_ifstream<_CharT, _Traits>::basic_ifstream(basic_ifstream&& __rhs)
+        -: 1180:    : basic_istream<char_type, traits_type>(std::move(__rhs)), __sb_(std::move(__rhs.__sb_)) {
+        -: 1181:  this->set_rdbuf(std::addressof(__sb_));
+        -: 1182:}
+        -: 1183:
+        -: 1184:template <class _CharT, class _Traits>
+        -: 1185:inline basic_ifstream<_CharT, _Traits>& basic_ifstream<_CharT, _Traits>::operator=(basic_ifstream&& __rhs) {
+        -: 1186:  basic_istream<char_type, traits_type>::operator=(std::move(__rhs));
+        -: 1187:  __sb_ = std::move(__rhs.__sb_);
+        -: 1188:  return *this;
+        -: 1189:}
+        -: 1190:
+        -: 1191:template <class _CharT, class _Traits>
+        -: 1192:inline void basic_ifstream<_CharT, _Traits>::swap(basic_ifstream& __rhs) {
+        -: 1193:  basic_istream<char_type, traits_type>::swap(__rhs);
+        -: 1194:  __sb_.swap(__rhs.__sb_);
+        -: 1195:}
+        -: 1196:
+        -: 1197:template <class _CharT, class _Traits>
+        -: 1198:inline _LIBCPP_HIDE_FROM_ABI void swap(basic_ifstream<_CharT, _Traits>& __x, basic_ifstream<_CharT, _Traits>& __y) {
+        -: 1199:  __x.swap(__y);
+        -: 1200:}
+        -: 1201:
+        -: 1202:template <class _CharT, class _Traits>
+        -: 1203:inline basic_filebuf<_CharT, _Traits>* basic_ifstream<_CharT, _Traits>::rdbuf() const {
+        -: 1204:  return const_cast<basic_filebuf<char_type, traits_type>*>(std::addressof(__sb_));
+        -: 1205:}
+        -: 1206:
+        -: 1207:template <class _CharT, class _Traits>
+        -: 1208:inline bool basic_ifstream<_CharT, _Traits>::is_open() const {
+        -: 1209:  return __sb_.is_open();
+        -: 1210:}
+        -: 1211:
+        -: 1212:template <class _CharT, class _Traits>
+        -: 1213:void basic_ifstream<_CharT, _Traits>::open(const char* __s, ios_base::openmode __mode) {
+        -: 1214:  if (__sb_.open(__s, __mode | ios_base::in))
+        -: 1215:    this->clear();
+        -: 1216:  else
+        -: 1217:    this->setstate(ios_base::failbit);
+        -: 1218:}
+        -: 1219:
+        -: 1220:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1221:template <class _CharT, class _Traits>
+        -: 1222:void basic_ifstream<_CharT, _Traits>::open(const wchar_t* __s, ios_base::openmode __mode) {
+        -: 1223:  if (__sb_.open(__s, __mode | ios_base::in))
+        -: 1224:    this->clear();
+        -: 1225:  else
+        -: 1226:    this->setstate(ios_base::failbit);
+        -: 1227:}
+        -: 1228:#    endif
+        -: 1229:
+        -: 1230:template <class _CharT, class _Traits>
+        -: 1231:void basic_ifstream<_CharT, _Traits>::open(const string& __s, ios_base::openmode __mode) {
+        -: 1232:  if (__sb_.open(__s, __mode | ios_base::in))
+        -: 1233:    this->clear();
+        -: 1234:  else
+        -: 1235:    this->setstate(ios_base::failbit);
+        -: 1236:}
+        -: 1237:
+        -: 1238:template <class _CharT, class _Traits>
+        -: 1239:inline void basic_ifstream<_CharT, _Traits>::__open(int __fd, ios_base::openmode __mode) {
+        -: 1240:  if (__sb_.__open(__fd, __mode | ios_base::in))
+        -: 1241:    this->clear();
+        -: 1242:  else
+        -: 1243:    this->setstate(ios_base::failbit);
+        -: 1244:}
+        -: 1245:
+        -: 1246:template <class _CharT, class _Traits>
+        -: 1247:inline void basic_ifstream<_CharT, _Traits>::close() {
+        -: 1248:  if (__sb_.close() == 0)
+        -: 1249:    this->setstate(ios_base::failbit);
+        -: 1250:}
+        -: 1251:
+        -: 1252:// basic_ofstream
+        -: 1253:
+        -: 1254:template <class _CharT, class _Traits>
+        -: 1255:class _LIBCPP_TEMPLATE_VIS basic_ofstream : public basic_ostream<_CharT, _Traits> {
+        -: 1256:public:
+        -: 1257:  typedef _CharT char_type;
+        -: 1258:  typedef _Traits traits_type;
+        -: 1259:  typedef typename traits_type::int_type int_type;
+        -: 1260:  typedef typename traits_type::pos_type pos_type;
+        -: 1261:  typedef typename traits_type::off_type off_type;
+        -: 1262:#    if _LIBCPP_STD_VER >= 26
+        -: 1263:  using native_handle_type = typename basic_filebuf<_CharT, _Traits>::native_handle_type;
+        -: 1264:#    endif
+        -: 1265:
+        -: 1266:  _LIBCPP_HIDE_FROM_ABI basic_ofstream();
+        -: 1267:  _LIBCPP_HIDE_FROM_ABI explicit basic_ofstream(const char* __s, ios_base::openmode __mode = ios_base::out);
+        -: 1268:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1269:  _LIBCPP_HIDE_FROM_ABI explicit basic_ofstream(const wchar_t* __s, ios_base::openmode __mode = ios_base::out);
+        -: 1270:#    endif
+        -: 1271:  _LIBCPP_HIDE_FROM_ABI explicit basic_ofstream(const string& __s, ios_base::openmode __mode = ios_base::out);
+        -: 1272:
+        -: 1273:#    if _LIBCPP_STD_VER >= 17
+        -: 1274:  template <class _Tp, class = enable_if_t<is_same_v<_Tp, filesystem::path>>>
+        -: 1275:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY
+        -: 1276:      _LIBCPP_HIDE_FROM_ABI explicit basic_ofstream(const _Tp& __p, ios_base::openmode __mode = ios_base::out)
+        -: 1277:      : basic_ofstream(__p.c_str(), __mode) {}
+        -: 1278:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1279:
+        -: 1280:  _LIBCPP_HIDE_FROM_ABI basic_ofstream(basic_ofstream&& __rhs);
+        -: 1281:  _LIBCPP_HIDE_FROM_ABI basic_ofstream& operator=(basic_ofstream&& __rhs);
+        -: 1282:  _LIBCPP_HIDE_FROM_ABI void swap(basic_ofstream& __rhs);
+        -: 1283:
+        -: 1284:  _LIBCPP_HIDE_FROM_ABI basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -: 1285:#    if _LIBCPP_STD_VER >= 26
+        -: 1286:  _LIBCPP_HIDE_FROM_ABI native_handle_type native_handle() const noexcept { return rdbuf()->native_handle(); }
+        -: 1287:#    endif
+        -: 1288:  _LIBCPP_HIDE_FROM_ABI bool is_open() const;
+        -: 1289:  void open(const char* __s, ios_base::openmode __mode = ios_base::out);
+        -: 1290:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1291:  void open(const wchar_t* __s, ios_base::openmode __mode = ios_base::out);
+        -: 1292:#    endif
+        -: 1293:  void open(const string& __s, ios_base::openmode __mode = ios_base::out);
+        -: 1294:
+        -: 1295:#    if _LIBCPP_STD_VER >= 17
+        -: 1296:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY _LIBCPP_HIDE_FROM_ABI void
+        -: 1297:  open(const filesystem::path& __p, ios_base::openmode __mode = ios_base::out) {
+        -: 1298:    return open(__p.c_str(), __mode);
+        -: 1299:  }
+        -: 1300:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1301:
+        -: 1302:  _LIBCPP_HIDE_FROM_ABI void __open(int __fd, ios_base::openmode __mode);
+        -: 1303:  _LIBCPP_HIDE_FROM_ABI void close();
+        -: 1304:
+        -: 1305:private:
+        -: 1306:  basic_filebuf<char_type, traits_type> __sb_;
+        -: 1307:};
+        -: 1308:
+        -: 1309:template <class _CharT, class _Traits>
+        -: 1310:inline basic_ofstream<_CharT, _Traits>::basic_ofstream()
+        -: 1311:    : basic_ostream<char_type, traits_type>(std::addressof(__sb_)) {}
+        -: 1312:
+        -: 1313:template <class _CharT, class _Traits>
+        -: 1314:inline basic_ofstream<_CharT, _Traits>::basic_ofstream(const char* __s, ios_base::openmode __mode)
+        -: 1315:    : basic_ostream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1316:  if (__sb_.open(__s, __mode | ios_base::out) == nullptr)
+        -: 1317:    this->setstate(ios_base::failbit);
+        -: 1318:}
+        -: 1319:
+        -: 1320:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1321:template <class _CharT, class _Traits>
+        -: 1322:inline basic_ofstream<_CharT, _Traits>::basic_ofstream(const wchar_t* __s, ios_base::openmode __mode)
+        -: 1323:    : basic_ostream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1324:  if (__sb_.open(__s, __mode | ios_base::out) == nullptr)
+        -: 1325:    this->setstate(ios_base::failbit);
+        -: 1326:}
+        -: 1327:#    endif
+        -: 1328:
+        -: 1329:// extension
+        -: 1330:template <class _CharT, class _Traits>
+    #####: 1331:inline basic_ofstream<_CharT, _Traits>::basic_ofstream(const string& __s, ios_base::openmode __mode)
+    #####: 1332:    : basic_ostream<char_type, traits_type>(std::addressof(__sb_)) {
+    #####: 1333:  if (__sb_.open(__s, __mode | ios_base::out) == nullptr)
+    #####: 1334:    this->setstate(ios_base::failbit);
+    #####: 1335:}
+        -: 1336:
+        -: 1337:template <class _CharT, class _Traits>
+        -: 1338:inline basic_ofstream<_CharT, _Traits>::basic_ofstream(basic_ofstream&& __rhs)
+        -: 1339:    : basic_ostream<char_type, traits_type>(std::move(__rhs)), __sb_(std::move(__rhs.__sb_)) {
+        -: 1340:  this->set_rdbuf(std::addressof(__sb_));
+        -: 1341:}
+        -: 1342:
+        -: 1343:template <class _CharT, class _Traits>
+        -: 1344:inline basic_ofstream<_CharT, _Traits>& basic_ofstream<_CharT, _Traits>::operator=(basic_ofstream&& __rhs) {
+        -: 1345:  basic_ostream<char_type, traits_type>::operator=(std::move(__rhs));
+        -: 1346:  __sb_ = std::move(__rhs.__sb_);
+        -: 1347:  return *this;
+        -: 1348:}
+        -: 1349:
+        -: 1350:template <class _CharT, class _Traits>
+        -: 1351:inline void basic_ofstream<_CharT, _Traits>::swap(basic_ofstream& __rhs) {
+        -: 1352:  basic_ostream<char_type, traits_type>::swap(__rhs);
+        -: 1353:  __sb_.swap(__rhs.__sb_);
+        -: 1354:}
+        -: 1355:
+        -: 1356:template <class _CharT, class _Traits>
+        -: 1357:inline _LIBCPP_HIDE_FROM_ABI void swap(basic_ofstream<_CharT, _Traits>& __x, basic_ofstream<_CharT, _Traits>& __y) {
+        -: 1358:  __x.swap(__y);
+        -: 1359:}
+        -: 1360:
+        -: 1361:template <class _CharT, class _Traits>
+        -: 1362:inline basic_filebuf<_CharT, _Traits>* basic_ofstream<_CharT, _Traits>::rdbuf() const {
+        -: 1363:  return const_cast<basic_filebuf<char_type, traits_type>*>(std::addressof(__sb_));
+        -: 1364:}
+        -: 1365:
+        -: 1366:template <class _CharT, class _Traits>
+        -: 1367:inline bool basic_ofstream<_CharT, _Traits>::is_open() const {
+        -: 1368:  return __sb_.is_open();
+        -: 1369:}
+        -: 1370:
+        -: 1371:template <class _CharT, class _Traits>
+        -: 1372:void basic_ofstream<_CharT, _Traits>::open(const char* __s, ios_base::openmode __mode) {
+        -: 1373:  if (__sb_.open(__s, __mode | ios_base::out))
+        -: 1374:    this->clear();
+        -: 1375:  else
+        -: 1376:    this->setstate(ios_base::failbit);
+        -: 1377:}
+        -: 1378:
+        -: 1379:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1380:template <class _CharT, class _Traits>
+        -: 1381:void basic_ofstream<_CharT, _Traits>::open(const wchar_t* __s, ios_base::openmode __mode) {
+        -: 1382:  if (__sb_.open(__s, __mode | ios_base::out))
+        -: 1383:    this->clear();
+        -: 1384:  else
+        -: 1385:    this->setstate(ios_base::failbit);
+        -: 1386:}
+        -: 1387:#    endif
+        -: 1388:
+        -: 1389:template <class _CharT, class _Traits>
+        -: 1390:void basic_ofstream<_CharT, _Traits>::open(const string& __s, ios_base::openmode __mode) {
+        -: 1391:  if (__sb_.open(__s, __mode | ios_base::out))
+        -: 1392:    this->clear();
+        -: 1393:  else
+        -: 1394:    this->setstate(ios_base::failbit);
+        -: 1395:}
+        -: 1396:
+        -: 1397:template <class _CharT, class _Traits>
+        -: 1398:inline void basic_ofstream<_CharT, _Traits>::__open(int __fd, ios_base::openmode __mode) {
+        -: 1399:  if (__sb_.__open(__fd, __mode | ios_base::out))
+        -: 1400:    this->clear();
+        -: 1401:  else
+        -: 1402:    this->setstate(ios_base::failbit);
+        -: 1403:}
+        -: 1404:
+        -: 1405:template <class _CharT, class _Traits>
+        -: 1406:inline void basic_ofstream<_CharT, _Traits>::close() {
+        -: 1407:  if (__sb_.close() == nullptr)
+        -: 1408:    this->setstate(ios_base::failbit);
+        -: 1409:}
+        -: 1410:
+        -: 1411:// basic_fstream
+        -: 1412:
+        -: 1413:template <class _CharT, class _Traits>
+        -: 1414:class _LIBCPP_TEMPLATE_VIS basic_fstream : public basic_iostream<_CharT, _Traits> {
+        -: 1415:public:
+        -: 1416:  typedef _CharT char_type;
+        -: 1417:  typedef _Traits traits_type;
+        -: 1418:  typedef typename traits_type::int_type int_type;
+        -: 1419:  typedef typename traits_type::pos_type pos_type;
+        -: 1420:  typedef typename traits_type::off_type off_type;
+        -: 1421:#    if _LIBCPP_STD_VER >= 26
+        -: 1422:  using native_handle_type = typename basic_filebuf<_CharT, _Traits>::native_handle_type;
+        -: 1423:#    endif
+        -: 1424:
+        -: 1425:  _LIBCPP_HIDE_FROM_ABI basic_fstream();
+        -: 1426:  _LIBCPP_HIDE_FROM_ABI explicit basic_fstream(const char* __s,
+        -: 1427:                                               ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1428:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1429:  _LIBCPP_HIDE_FROM_ABI explicit basic_fstream(const wchar_t* __s,
+        -: 1430:                                               ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1431:#    endif
+        -: 1432:  _LIBCPP_HIDE_FROM_ABI explicit basic_fstream(const string& __s,
+        -: 1433:                                               ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1434:
+        -: 1435:#    if _LIBCPP_STD_VER >= 17
+        -: 1436:  template <class _Tp, class = enable_if_t<is_same_v<_Tp, filesystem::path>>>
+        -: 1437:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY _LIBCPP_HIDE_FROM_ABI explicit basic_fstream(
+        -: 1438:      const _Tp& __p, ios_base::openmode __mode = ios_base::in | ios_base::out)
+        -: 1439:      : basic_fstream(__p.c_str(), __mode) {}
+        -: 1440:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1441:
+        -: 1442:  _LIBCPP_HIDE_FROM_ABI basic_fstream(basic_fstream&& __rhs);
+        -: 1443:
+        -: 1444:  _LIBCPP_HIDE_FROM_ABI basic_fstream& operator=(basic_fstream&& __rhs);
+        -: 1445:
+        -: 1446:  _LIBCPP_HIDE_FROM_ABI void swap(basic_fstream& __rhs);
+        -: 1447:
+        -: 1448:  _LIBCPP_HIDE_FROM_ABI basic_filebuf<char_type, traits_type>* rdbuf() const;
+        -: 1449:#    if _LIBCPP_STD_VER >= 26
+        -: 1450:  _LIBCPP_HIDE_FROM_ABI native_handle_type native_handle() const noexcept { return rdbuf()->native_handle(); }
+        -: 1451:#    endif
+        -: 1452:  _LIBCPP_HIDE_FROM_ABI bool is_open() const;
+        -: 1453:  _LIBCPP_HIDE_FROM_ABI void open(const char* __s, ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1454:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1455:  void open(const wchar_t* __s, ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1456:#    endif
+        -: 1457:  _LIBCPP_HIDE_FROM_ABI void open(const string& __s, ios_base::openmode __mode = ios_base::in | ios_base::out);
+        -: 1458:
+        -: 1459:#    if _LIBCPP_STD_VER >= 17
+        -: 1460:  _LIBCPP_AVAILABILITY_FILESYSTEM_LIBRARY _LIBCPP_HIDE_FROM_ABI void
+        -: 1461:  open(const filesystem::path& __p, ios_base::openmode __mode = ios_base::in | ios_base::out) {
+        -: 1462:    return open(__p.c_str(), __mode);
+        -: 1463:  }
+        -: 1464:#    endif // _LIBCPP_STD_VER >= 17
+        -: 1465:
+        -: 1466:  _LIBCPP_HIDE_FROM_ABI void close();
+        -: 1467:
+        -: 1468:private:
+        -: 1469:  basic_filebuf<char_type, traits_type> __sb_;
+        -: 1470:};
+        -: 1471:
+        -: 1472:template <class _CharT, class _Traits>
+        -: 1473:inline basic_fstream<_CharT, _Traits>::basic_fstream()
+        -: 1474:    : basic_iostream<char_type, traits_type>(std::addressof(__sb_)) {}
+        -: 1475:
+        -: 1476:template <class _CharT, class _Traits>
+        -: 1477:inline basic_fstream<_CharT, _Traits>::basic_fstream(const char* __s, ios_base::openmode __mode)
+        -: 1478:    : basic_iostream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1479:  if (__sb_.open(__s, __mode) == nullptr)
+        -: 1480:    this->setstate(ios_base::failbit);
+        -: 1481:}
+        -: 1482:
+        -: 1483:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1484:template <class _CharT, class _Traits>
+        -: 1485:inline basic_fstream<_CharT, _Traits>::basic_fstream(const wchar_t* __s, ios_base::openmode __mode)
+        -: 1486:    : basic_iostream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1487:  if (__sb_.open(__s, __mode) == nullptr)
+        -: 1488:    this->setstate(ios_base::failbit);
+        -: 1489:}
+        -: 1490:#    endif
+        -: 1491:
+        -: 1492:template <class _CharT, class _Traits>
+        -: 1493:inline basic_fstream<_CharT, _Traits>::basic_fstream(const string& __s, ios_base::openmode __mode)
+        -: 1494:    : basic_iostream<char_type, traits_type>(std::addressof(__sb_)) {
+        -: 1495:  if (__sb_.open(__s, __mode) == nullptr)
+        -: 1496:    this->setstate(ios_base::failbit);
+        -: 1497:}
+        -: 1498:
+        -: 1499:// extension
+        -: 1500:template <class _CharT, class _Traits>
+        -: 1501:inline basic_fstream<_CharT, _Traits>::basic_fstream(basic_fstream&& __rhs)
+        -: 1502:    : basic_iostream<char_type, traits_type>(std::move(__rhs)), __sb_(std::move(__rhs.__sb_)) {
+        -: 1503:  this->set_rdbuf(std::addressof(__sb_));
+        -: 1504:}
+        -: 1505:
+        -: 1506:template <class _CharT, class _Traits>
+        -: 1507:inline basic_fstream<_CharT, _Traits>& basic_fstream<_CharT, _Traits>::operator=(basic_fstream&& __rhs) {
+        -: 1508:  basic_iostream<char_type, traits_type>::operator=(std::move(__rhs));
+        -: 1509:  __sb_ = std::move(__rhs.__sb_);
+        -: 1510:  return *this;
+        -: 1511:}
+        -: 1512:
+        -: 1513:template <class _CharT, class _Traits>
+        -: 1514:inline void basic_fstream<_CharT, _Traits>::swap(basic_fstream& __rhs) {
+        -: 1515:  basic_iostream<char_type, traits_type>::swap(__rhs);
+        -: 1516:  __sb_.swap(__rhs.__sb_);
+        -: 1517:}
+        -: 1518:
+        -: 1519:template <class _CharT, class _Traits>
+        -: 1520:inline _LIBCPP_HIDE_FROM_ABI void swap(basic_fstream<_CharT, _Traits>& __x, basic_fstream<_CharT, _Traits>& __y) {
+        -: 1521:  __x.swap(__y);
+        -: 1522:}
+        -: 1523:
+        -: 1524:template <class _CharT, class _Traits>
+        -: 1525:inline basic_filebuf<_CharT, _Traits>* basic_fstream<_CharT, _Traits>::rdbuf() const {
+        -: 1526:  return const_cast<basic_filebuf<char_type, traits_type>*>(std::addressof(__sb_));
+        -: 1527:}
+        -: 1528:
+        -: 1529:template <class _CharT, class _Traits>
+        -: 1530:inline bool basic_fstream<_CharT, _Traits>::is_open() const {
+        -: 1531:  return __sb_.is_open();
+        -: 1532:}
+        -: 1533:
+        -: 1534:template <class _CharT, class _Traits>
+        -: 1535:void basic_fstream<_CharT, _Traits>::open(const char* __s, ios_base::openmode __mode) {
+        -: 1536:  if (__sb_.open(__s, __mode))
+        -: 1537:    this->clear();
+        -: 1538:  else
+        -: 1539:    this->setstate(ios_base::failbit);
+        -: 1540:}
+        -: 1541:
+        -: 1542:#    if _LIBCPP_HAS_OPEN_WITH_WCHAR
+        -: 1543:template <class _CharT, class _Traits>
+        -: 1544:void basic_fstream<_CharT, _Traits>::open(const wchar_t* __s, ios_base::openmode __mode) {
+        -: 1545:  if (__sb_.open(__s, __mode))
+        -: 1546:    this->clear();
+        -: 1547:  else
+        -: 1548:    this->setstate(ios_base::failbit);
+        -: 1549:}
+        -: 1550:#    endif
+        -: 1551:
+        -: 1552:template <class _CharT, class _Traits>
+        -: 1553:void basic_fstream<_CharT, _Traits>::open(const string& __s, ios_base::openmode __mode) {
+        -: 1554:  if (__sb_.open(__s, __mode))
+        -: 1555:    this->clear();
+        -: 1556:  else
+        -: 1557:    this->setstate(ios_base::failbit);
+        -: 1558:}
+        -: 1559:
+        -: 1560:template <class _CharT, class _Traits>
+        -: 1561:inline void basic_fstream<_CharT, _Traits>::close() {
+        -: 1562:  if (__sb_.close() == nullptr)
+        -: 1563:    this->setstate(ios_base::failbit);
+        -: 1564:}
+        -: 1565:
+        -: 1566:#    if _LIBCPP_AVAILABILITY_HAS_ADDITIONAL_IOSTREAM_EXPLICIT_INSTANTIATIONS_1
+        -: 1567:extern template class _LIBCPP_EXTERN_TEMPLATE_TYPE_VIS basic_ifstream<char>;
+        -: 1568:extern template class _LIBCPP_EXTERN_TEMPLATE_TYPE_VIS basic_ofstream<char>;
+        -: 1569:extern template class _LIBCPP_EXTERN_TEMPLATE_TYPE_VIS basic_filebuf<char>;
+        -: 1570:#    endif
+        -: 1571:
+        -: 1572:_LIBCPP_END_NAMESPACE_STD
+        -: 1573:
+        -: 1574:_LIBCPP_POP_MACROS
+        -: 1575:
+        -: 1576:#  endif // _LIBCPP_HAS_FILESYSTEM && _LIBCPP_HAS_LOCALIZATION
+        -: 1577:
+        -: 1578:#  if !defined(_LIBCPP_REMOVE_TRANSITIVE_INCLUDES) && _LIBCPP_STD_VER <= 20
+        -: 1579:#    include <atomic>
+        -: 1580:#    include <concepts>
+        -: 1581:#    include <cstdlib>
+        -: 1582:#    include <iosfwd>
+        -: 1583:#    include <limits>
+        -: 1584:#    include <mutex>
+        -: 1585:#    include <new>
+        -: 1586:#    include <stdexcept>
+        -: 1587:#    include <type_traits>
+        -: 1588:#  endif
+        -: 1589:
+        -: 1590:#  if !defined(_LIBCPP_REMOVE_TRANSITIVE_INCLUDES) && _LIBCPP_STD_VER <= 23
+        -: 1591:#    include <filesystem>
+        -: 1592:#  endif
+        -: 1593:#endif // __cplusplus < 201103L && defined(_LIBCPP_USE_FROZEN_CXX03_HEADERS)
+        -: 1594:
+        -: 1595:#endif // _LIBCPP_FSTREAM

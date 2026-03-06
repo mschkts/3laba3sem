@@ -1,0 +1,125 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/src/Array.cpp
+        -:    0:Graph:./CMakeFiles/main.dir/src/Array.cpp.gcno
+        -:    0:Data:-
+        -:    0:Runs:0
+        -:    0:Programs:0
+        -:    1:#include "Array.h"
+        -:    2:#include <stdexcept>
+        -:    3:#include <iostream>
+        -:    4:
+    #####:    5:Array::Array(int start_size) : count(0), max_size(start_size) {
+    #####:    6:    elements = new std::string[max_size];
+    #####:    7:}
+        -:    8:
+    #####:    9:Array::~Array() {
+    #####:   10:    delete[] elements;
+    #####:   11:}
+        -:   12:
+    #####:   13:void Array::resize(int new_size) {
+    #####:   14:    std::string* new_elements = new std::string[new_size];
+    #####:   15:    for (int i = 0; i < count; ++i) {
+    #####:   16:        new_elements[i] = elements[i];
+    #####:   17:    }
+    #####:   18:    delete[] elements;
+    #####:   19:    elements = new_elements;
+    #####:   20:    max_size = new_size;
+    #####:   21:}
+        -:   22:
+    #####:   23:void Array::push(const std::string& value) {
+    #####:   24:    if (count == max_size) {
+    #####:   25:        resize(max_size * 2);
+    #####:   26:    }
+    #####:   27:    elements[count++] = value;
+    #####:   28:}
+        -:   29:
+    #####:   30:void Array::pop() {
+    #####:   31:    if (count == 0) {
+    #####:   32:        throw std::out_of_range("Array is empty");
+        -:   33:    }
+    #####:   34:    count--;
+    #####:   35:}
+        -:   36:
+    #####:   37:void Array::insert_at(int position, const std::string& value) {
+    #####:   38:    if (position < 0 || position > count) {
+    #####:   39:        throw std::out_of_range("Index out of bounds");
+        -:   40:    }
+    #####:   41:    if (count == max_size) {
+    #####:   42:        resize(max_size * 2);
+    #####:   43:    }
+    #####:   44:    for (int i = count; i > position; --i) {
+    #####:   45:        elements[i] = elements[i - 1];
+    #####:   46:    }
+    #####:   47:    elements[position] = value;
+    #####:   48:    count++;
+    #####:   49:}
+        -:   50:
+    #####:   51:std::string Array::get(int position) const {
+    #####:   52:    if (position < 0 || position >= count) {
+    #####:   53:        throw std::out_of_range("Index out of bounds");
+        -:   54:    }
+    #####:   55:    return elements[position];
+    #####:   56:}
+        -:   57:
+    #####:   58:void Array::remove_at(int position) {
+    #####:   59:    if (position < 0 || position >= count) {
+    #####:   60:        throw std::out_of_range("Index out of bounds");
+        -:   61:    }
+    #####:   62:    for (int i = position; i < count - 1; ++i) {
+    #####:   63:        elements[i] = elements[i + 1];
+    #####:   64:    }
+    #####:   65:    count--;
+    #####:   66:}
+        -:   67:
+    #####:   68:void Array::set(int position, const std::string& value) {
+    #####:   69:    if (position < 0 || position >= count) {
+    #####:   70:        throw std::out_of_range("Index out of bounds");
+        -:   71:    }
+    #####:   72:    elements[position] = value;
+    #####:   73:}
+        -:   74:
+    #####:   75:int Array::find(const std::string& value) const {
+    #####:   76:    for (int i = 0; i < count; ++i) {
+    #####:   77:        if (elements[i] == value) {
+    #####:   78:            return i;
+        -:   79:        }
+    #####:   80:    }
+    #####:   81:    return -1;
+    #####:   82:}
+        -:   83:
+    #####:   84:int Array::size() const {
+    #####:   85:    return count;
+        -:   86:}
+        -:   87:
+    #####:   88:int Array::get_capacity() const {
+    #####:   89:    return max_size;
+        -:   90:}
+        -:   91:
+    #####:   92:void Array::clear() {
+    #####:   93:    count = 0;
+    #####:   94:}
+        -:   95:
+    #####:   96:void Array::serialize(const std::string& filename) const {
+    #####:   97:    std::ofstream out(filename, std::ios::binary);
+    #####:   98:    if (!out) throw std::runtime_error("Cannot open file for writing");
+    #####:   99:    out.write(reinterpret_cast<const char*>(&count), sizeof(count));
+    #####:  100:    for (int i = 0; i < count; ++i) {
+    #####:  101:        size_t len = elements[i].size();
+    #####:  102:        out.write(reinterpret_cast<const char*>(&len), sizeof(len));
+    #####:  103:        out.write(elements[i].c_str(), len);
+    #####:  104:    }
+    #####:  105:}
+        -:  106:
+    #####:  107:void Array::deserialize(const std::string& filename) {
+    #####:  108:    std::ifstream in(filename, std::ios::binary);
+    #####:  109:    if (!in) throw std::runtime_error("Cannot open file for reading");
+    #####:  110:    clear();
+        -:  111:    int new_count;
+    #####:  112:    in.read(reinterpret_cast<char*>(&new_count), sizeof(new_count));
+    #####:  113:    for (int i = 0; i < new_count; ++i) {
+        -:  114:        size_t len;
+    #####:  115:        in.read(reinterpret_cast<char*>(&len), sizeof(len));
+    #####:  116:        std::string str(len, '\0');
+    #####:  117:        in.read(&str[0], len);
+    #####:  118:        push(str);
+    #####:  119:    }
+    #####:  120:}

@@ -1,0 +1,50 @@
+        -:    0:Source:/Users/artemzimin/Downloads/LR1/LR3/cpp/include/HashTable.h
+        -:    0:Graph:CMakeFiles/tests.dir/src/HashTable.cpp.gcno
+        -:    0:Data:CMakeFiles/tests.dir/src/HashTable.cpp.gcda
+        -:    0:Runs:1
+        -:    0:Programs:1
+        -:    1:#ifndef HASH_TABLE_H
+        -:    2:#define HASH_TABLE_H
+        -:    3:
+        -:    4:#include <string>
+        -:    5:#include <fstream>
+        -:    6:
+function _ZN8HashNodeD1Ev called 14 returned 100% blocks executed 100%
+function _ZN8HashNodeD2Ev called 14 returned 100% blocks executed 100%
+        -:    7:struct HashNode {
+        -:    8:    std::string key;
+        -:    9:    std::string value;
+        -:   10:    HashNode* next;
+function _ZN8HashNodeC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_ called 14 returned 100% blocks executed 100%
+function _ZN8HashNodeC2ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_ called 14 returned 100% blocks executed 50%
+       28:   11:    HashNode(const std::string& k, const std::string& v) : key(k), value(v), next(nullptr) {}
+branch  0 taken 14
+branch  1 taken 0
+        -:   12:};
+        -:   13:
+        -:   14:class HashTable {
+        -:   15:private:
+        -:   16:    HashNode** table;
+        -:   17:    int capacity;
+        -:   18:    int count;
+        -:   19:
+        -:   20:    int hash_function(const std::string& key) const;
+        -:   21:    void resize();
+        -:   22:
+        -:   23:public:
+        -:   24:    HashTable(int initial_capacity = 16);
+        -:   25:    ~HashTable();
+        -:   26:
+        -:   27:    void insert(const std::string& key, const std::string& value);
+        -:   28:    void remove(const std::string& key);
+        -:   29:    std::string get(const std::string& key) const;
+        -:   30:    bool contains(const std::string& key) const;
+        -:   31:    int size() const;
+        -:   32:    void clear();
+        -:   33:
+        -:   34:    // Serialization
+        -:   35:    void serialize(const std::string& filename) const;
+        -:   36:    void deserialize(const std::string& filename);
+        -:   37:};
+        -:   38:
+        -:   39:#endif

@@ -1,0 +1,1200 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>datastructures: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">lr3/datastructures/array.go (97.5%)</option>
+				
+				<option value="file1">lr3/datastructures/binary_tree.go (94.4%)</option>
+				
+				<option value="file2">lr3/datastructures/full_binary_tree.go (98.3%)</option>
+				
+				<option value="file3">lr3/datastructures/hash_table.go (85.7%)</option>
+				
+				<option value="file4">lr3/datastructures/hash_table_cuckoo.go (91.8%)</option>
+				
+				<option value="file5">lr3/datastructures/hash_table_double.go (98.8%)</option>
+				
+				<option value="file6">lr3/datastructures/lru_cache.go (100.0%)</option>
+				
+				<option value="file7">lr3/datastructures/queue.go (93.8%)</option>
+				
+				<option value="file8">lr3/datastructures/set.go (95.8%)</option>
+				
+				<option value="file9">lr3/datastructures/singly_linked_list.go (93.8%)</option>
+				
+				<option value="file10">lr3/datastructures/stack.go (93.8%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "errors"
+        "os"
+)
+
+type Array struct {
+        elements []string
+}
+
+func NewArray() *Array <span class="cov8" title="1">{
+        return &amp;Array{
+                elements: make([]string, 0),
+        }
+}</span>
+
+func (a *Array) Push(value string) <span class="cov8" title="1">{
+        a.elements = append(a.elements, value)
+}</span>
+
+func (a *Array) Pop() (string, error) <span class="cov8" title="1">{
+        if len(a.elements) == 0 </span><span class="cov8" title="1">{
+                return "", errors.New("array is empty")
+        }</span>
+        <span class="cov8" title="1">val := a.elements[len(a.elements)-1]
+        a.elements = a.elements[:len(a.elements)-1]
+        return val, nil</span>
+}
+
+func (a *Array) InsertAt(index int, value string) error <span class="cov8" title="1">{
+        if index &lt; 0 || index &gt; len(a.elements) </span><span class="cov8" title="1">{
+                return errors.New("index out of bounds")
+        }</span>
+        <span class="cov8" title="1">if index == len(a.elements) </span><span class="cov8" title="1">{
+                a.elements = append(a.elements, value)
+                return nil
+        }</span>
+        <span class="cov8" title="1">a.elements = append(a.elements[:index+1], a.elements[index:]...)
+        a.elements[index] = value
+        return nil</span>
+}
+
+func (a *Array) RemoveAt(index int) error <span class="cov8" title="1">{
+        if index &lt; 0 || index &gt;= len(a.elements) </span><span class="cov8" title="1">{
+                return errors.New("index out of bounds")
+        }</span>
+        <span class="cov8" title="1">a.elements = append(a.elements[:index], a.elements[index+1:]...)
+        return nil</span>
+}
+
+func (a *Array) Set(index int, value string) error <span class="cov8" title="1">{
+        if index &lt; 0 || index &gt;= len(a.elements) </span><span class="cov8" title="1">{
+                return errors.New("index out of bounds")
+        }</span>
+        <span class="cov8" title="1">a.elements[index] = value
+        return nil</span>
+}
+
+func (a *Array) Search(value string) int <span class="cov8" title="1">{
+        for i, v := range a.elements </span><span class="cov8" title="1">{
+                if v == value </span><span class="cov8" title="1">{
+                        return i
+                }</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+func (a *Array) Get(index int) (string, error) <span class="cov8" title="1">{
+        if index &lt; 0 || index &gt;= len(a.elements) </span><span class="cov8" title="1">{
+                return "", errors.New("index out of bounds")
+        }</span>
+        <span class="cov8" title="1">return a.elements[index], nil</span>
+}
+
+func (a *Array) Size() int <span class="cov8" title="1">{
+        return len(a.elements)
+}</span>
+
+func (a *Array) Clear() <span class="cov8" title="1">{
+        a.elements = make([]string, 0)
+}</span>
+
+func (a *Array) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(a.elements)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (a *Array) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return json.Unmarshal(data, &amp;a.elements)</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+type TreeNode struct {
+        Key   int       `json:"key"`
+        Value string    `json:"value"`
+        Left  *TreeNode `json:"left"`
+        Right *TreeNode `json:"right"`
+}
+
+type BinaryTree struct {
+        Root  *TreeNode `json:"root"`
+        count int
+}
+
+func NewBinaryTree() *BinaryTree <span class="cov8" title="1">{
+        return &amp;BinaryTree{}
+}</span>
+
+func (t *BinaryTree) Insert(key int, value string) <span class="cov8" title="1">{
+        t.Root = t.insertRecursive(t.Root, key, value)
+}</span>
+
+func (t *BinaryTree) insertRecursive(node *TreeNode, key int, value string) *TreeNode <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                t.count++
+                return &amp;TreeNode{Key: key, Value: value}
+        }</span>
+        <span class="cov8" title="1">if key &lt; node.Key </span><span class="cov8" title="1">{
+                node.Left = t.insertRecursive(node.Left, key, value)
+        }</span> else<span class="cov8" title="1"> if key &gt; node.Key </span><span class="cov8" title="1">{
+                node.Right = t.insertRecursive(node.Right, key, value)
+        }</span> else<span class="cov8" title="1"> {
+                node.Value = value
+        }</span>
+        <span class="cov8" title="1">return node</span>
+}
+
+func (t *BinaryTree) Search(key int) (string, bool) <span class="cov8" title="1">{
+        node := t.searchRecursive(t.Root, key)
+        if node == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return node.Value, true</span>
+}
+
+func (t *BinaryTree) searchRecursive(node *TreeNode, key int) *TreeNode <span class="cov8" title="1">{
+        if node == nil || node.Key == key </span><span class="cov8" title="1">{
+                return node
+        }</span>
+        <span class="cov8" title="1">if key &lt; node.Key </span><span class="cov0" title="0">{
+                return t.searchRecursive(node.Left, key)
+        }</span>
+        <span class="cov8" title="1">return t.searchRecursive(node.Right, key)</span>
+}
+
+func (t *BinaryTree) Size() int <span class="cov8" title="1">{
+        return t.count
+}</span>
+
+func (t *BinaryTree) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(t.Root)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (t *BinaryTree) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">err = json.Unmarshal(data, &amp;t.Root)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        // Recalculate count
+        <span class="cov8" title="1">t.count = t.countNodes(t.Root)
+        return nil</span>
+}
+
+func (t *BinaryTree) countNodes(node *TreeNode) int <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">return 1 + t.countNodes(node.Left) + t.countNodes(node.Right)</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "errors"
+        "os"
+)
+
+type FBTNode struct {
+        Key   int      `json:"key"`
+        Value string   `json:"value"`
+        Left  *FBTNode `json:"left"`
+        Right *FBTNode `json:"right"`
+}
+
+type FullBinaryTree struct {
+        Root  *FBTNode `json:"root"`
+        count int
+}
+
+func NewFullBinaryTree() *FullBinaryTree <span class="cov8" title="1">{
+        return &amp;FullBinaryTree{}
+}</span>
+
+func NewFullBinaryTreeWithRoot(key int, value string) *FullBinaryTree <span class="cov8" title="1">{
+        return &amp;FullBinaryTree{
+                Root:  &amp;FBTNode{Key: key, Value: value},
+                count: 1,
+        }
+}</span>
+
+func (t *FullBinaryTree) SetRoot(key int, value string) <span class="cov8" title="1">{
+        t.Root = &amp;FBTNode{Key: key, Value: value}
+        t.count = 1
+}</span>
+
+func (t *FullBinaryTree) searchRecursive(node *FBTNode, key int) *FBTNode <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">if node.Key == key </span><span class="cov8" title="1">{
+                return node
+        }</span>
+        <span class="cov8" title="1">leftResult := t.searchRecursive(node.Left, key)
+        if leftResult != nil </span><span class="cov8" title="1">{
+                return leftResult
+        }</span>
+        <span class="cov8" title="1">return t.searchRecursive(node.Right, key)</span>
+}
+
+func (t *FullBinaryTree) InsertChildren(parentKey int, leftKey int, leftVal string, rightKey int, rightVal string) error <span class="cov8" title="1">{
+        parent := t.searchRecursive(t.Root, parentKey)
+        if parent == nil </span><span class="cov8" title="1">{
+                return errors.New("parent key not found")
+        }</span>
+        <span class="cov8" title="1">if parent.Left != nil || parent.Right != nil </span><span class="cov8" title="1">{
+                return errors.New("parent already has children. Can only add to a leaf node")
+        }</span>
+
+        <span class="cov8" title="1">parent.Left = &amp;FBTNode{Key: leftKey, Value: leftVal}
+        parent.Right = &amp;FBTNode{Key: rightKey, Value: rightVal}
+        t.count += 2
+        return nil</span>
+}
+
+func (t *FullBinaryTree) RemoveChildren(parentKey int) error <span class="cov8" title="1">{
+        parent := t.searchRecursive(t.Root, parentKey)
+        if parent == nil </span><span class="cov8" title="1">{
+                return errors.New("parent key not found")
+        }</span>
+        <span class="cov8" title="1">if parent.Left == nil || parent.Right == nil </span><span class="cov8" title="1">{
+                return errors.New("parent does not have two children to remove")
+        }</span>
+        <span class="cov8" title="1">if parent.Left.Left != nil || parent.Right.Left != nil </span><span class="cov8" title="1">{
+                return errors.New("can only remove children if they are leaves")
+        }</span>
+
+        <span class="cov8" title="1">parent.Left = nil
+        parent.Right = nil
+        t.count -= 2
+        return nil</span>
+}
+
+func (t *FullBinaryTree) Search(key int) (string, bool) <span class="cov8" title="1">{
+        node := t.searchRecursive(t.Root, key)
+        if node == nil </span><span class="cov8" title="1">{
+                return "", false
+        }</span>
+        <span class="cov8" title="1">return node.Value, true</span>
+}
+
+func (t *FullBinaryTree) isFullRecursive(node *FBTNode) bool <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">if node.Left == nil &amp;&amp; node.Right == nil </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">if node.Left != nil &amp;&amp; node.Right != nil </span><span class="cov8" title="1">{
+                return t.isFullRecursive(node.Left) &amp;&amp; t.isFullRecursive(node.Right)
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+func (t *FullBinaryTree) IsFull() bool <span class="cov8" title="1">{
+        return t.isFullRecursive(t.Root)
+}</span>
+
+func (t *FullBinaryTree) Size() int <span class="cov8" title="1">{
+        return t.count
+}</span>
+
+func (t *FullBinaryTree) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(t.Root)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (t *FullBinaryTree) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">err = json.Unmarshal(data, &amp;t.Root)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">t.count = t.countNodes(t.Root)
+        return nil</span>
+}
+
+func (t *FullBinaryTree) countNodes(node *FBTNode) int <span class="cov8" title="1">{
+        if node == nil </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">return 1 + t.countNodes(node.Left) + t.countNodes(node.Right)</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+type HashTable struct {
+        data map[string]string
+}
+
+func NewHashTable() *HashTable <span class="cov8" title="1">{
+        return &amp;HashTable{
+                data: make(map[string]string),
+        }
+}</span>
+
+func (h *HashTable) Insert(key, value string) <span class="cov8" title="1">{
+        h.data[key] = value
+}</span>
+
+func (h *HashTable) Get(key string) (string, bool) <span class="cov8" title="1">{
+        val, ok := h.data[key]
+        return val, ok
+}</span>
+
+func (h *HashTable) Remove(key string) <span class="cov8" title="1">{
+        delete(h.data, key)
+}</span>
+
+func (h *HashTable) Size() int <span class="cov8" title="1">{
+        return len(h.data)
+}</span>
+
+func (h *HashTable) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(h.data)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (h *HashTable) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return json.Unmarshal(data, &amp;h.data)</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+type CuckooEntry struct {
+        Key        string `json:"key"`
+        Value      string `json:"value"`
+        IsOccupied bool   `json:"is_occupied"`
+}
+
+type HashTableCuckoo struct {
+        table1   []CuckooEntry
+        table2   []CuckooEntry
+        capacity int
+        count    int
+}
+
+func NewHashTableCuckoo(initialCapacity int) *HashTableCuckoo <span class="cov8" title="1">{
+        if initialCapacity &lt;= 0 </span><span class="cov8" title="1">{
+                initialCapacity = 16
+        }</span>
+        <span class="cov8" title="1">return &amp;HashTableCuckoo{
+                table1:   make([]CuckooEntry, initialCapacity),
+                table2:   make([]CuckooEntry, initialCapacity),
+                capacity: initialCapacity,
+                count:    0,
+        }</span>
+}
+
+func (h *HashTableCuckoo) hash1(key string) int <span class="cov8" title="1">{
+        var hash uint32 = 5381
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                hash = ((hash &lt;&lt; 5) + hash) + uint32(key[i])
+        }</span>
+        <span class="cov8" title="1">return int(hash % uint32(h.capacity))</span>
+}
+
+func (h *HashTableCuckoo) hash2(key string) int <span class="cov8" title="1">{
+        var hash uint32 = 0
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                hash = uint32(key[i]) + (hash &lt;&lt; 6) + (hash &lt;&lt; 16) - hash
+        }</span>
+        <span class="cov8" title="1">return int(hash % uint32(h.capacity))</span>
+}
+
+func (h *HashTableCuckoo) rehash() <span class="cov8" title="1">{
+        oldTable1 := h.table1
+        oldTable2 := h.table2
+
+        h.capacity *= 2
+        h.table1 = make([]CuckooEntry, h.capacity)
+        h.table2 = make([]CuckooEntry, h.capacity)
+        h.count = 0
+
+        for _, entry := range oldTable1 </span><span class="cov8" title="1">{
+                if entry.IsOccupied </span><span class="cov8" title="1">{
+                        h.Insert(entry.Key, entry.Value)
+                }</span>
+        }
+        <span class="cov8" title="1">for _, entry := range oldTable2 </span><span class="cov8" title="1">{
+                if entry.IsOccupied </span><span class="cov8" title="1">{
+                        h.Insert(entry.Key, entry.Value)
+                }</span>
+        }
+}
+
+func (h *HashTableCuckoo) Insert(key, value string) <span class="cov8" title="1">{
+        // Check if already exists
+        idx1 := h.hash1(key)
+        if h.table1[idx1].IsOccupied &amp;&amp; h.table1[idx1].Key == key </span><span class="cov8" title="1">{
+                h.table1[idx1].Value = value
+                return
+        }</span>
+        <span class="cov8" title="1">idx2 := h.hash2(key)
+        if h.table2[idx2].IsOccupied &amp;&amp; h.table2[idx2].Key == key </span><span class="cov0" title="0">{
+                h.table2[idx2].Value = value
+                return
+        }</span>
+
+        <span class="cov8" title="1">if h.count &gt;= h.capacity </span><span class="cov8" title="1">{
+                h.rehash()
+        }</span>
+
+        <span class="cov8" title="1">currKey := key
+        currVal := value
+        maxLoop := 50
+
+        for i := 0; i &lt; maxLoop; i++ </span><span class="cov8" title="1">{
+                idx1 = h.hash1(currKey)
+                if !h.table1[idx1].IsOccupied </span><span class="cov8" title="1">{
+                        h.table1[idx1] = CuckooEntry{Key: currKey, Value: currVal, IsOccupied: true}
+                        h.count++
+                        return
+                }</span>
+
+                // Evict from table1
+                <span class="cov8" title="1">currKey, h.table1[idx1].Key = h.table1[idx1].Key, currKey
+                currVal, h.table1[idx1].Value = h.table1[idx1].Value, currVal
+
+                idx2 = h.hash2(currKey)
+                if !h.table2[idx2].IsOccupied </span><span class="cov8" title="1">{
+                        h.table2[idx2] = CuckooEntry{Key: currKey, Value: currVal, IsOccupied: true}
+                        h.count++
+                        return
+                }</span>
+
+                // Evict from table2
+                <span class="cov8" title="1">currKey, h.table2[idx2].Key = h.table2[idx2].Key, currKey
+                currVal, h.table2[idx2].Value = h.table2[idx2].Value, currVal</span>
+        }
+
+        // Cycle detected
+        <span class="cov8" title="1">h.rehash()
+        h.Insert(currKey, currVal)</span>
+}
+
+func (h *HashTableCuckoo) Get(key string) (string, bool) <span class="cov8" title="1">{
+        idx1 := h.hash1(key)
+        if h.table1[idx1].IsOccupied &amp;&amp; h.table1[idx1].Key == key </span><span class="cov8" title="1">{
+                return h.table1[idx1].Value, true
+        }</span>
+
+        <span class="cov8" title="1">idx2 := h.hash2(key)
+        if h.table2[idx2].IsOccupied &amp;&amp; h.table2[idx2].Key == key </span><span class="cov0" title="0">{
+                return h.table2[idx2].Value, true
+        }</span>
+
+        <span class="cov8" title="1">return "", false</span>
+}
+
+func (h *HashTableCuckoo) Remove(key string) <span class="cov8" title="1">{
+        idx1 := h.hash1(key)
+        if h.table1[idx1].IsOccupied &amp;&amp; h.table1[idx1].Key == key </span><span class="cov8" title="1">{
+                h.table1[idx1].IsOccupied = false
+                h.count--
+                return
+        }</span>
+
+        <span class="cov8" title="1">idx2 := h.hash2(key)
+        if h.table2[idx2].IsOccupied &amp;&amp; h.table2[idx2].Key == key </span><span class="cov0" title="0">{
+                h.table2[idx2].IsOccupied = false
+                h.count--
+                return
+        }</span>
+}
+
+func (h *HashTableCuckoo) Size() int <span class="cov8" title="1">{
+        return h.count
+}</span>
+
+func (h *HashTableCuckoo) Serialize(filename string) error <span class="cov8" title="1">{
+        entries := make([]CuckooEntry, 0, h.count)
+        for _, entry := range h.table1 </span><span class="cov8" title="1">{
+                if entry.IsOccupied </span><span class="cov8" title="1">{
+                        entries = append(entries, entry)
+                }</span>
+        }
+        <span class="cov8" title="1">for _, entry := range h.table2 </span><span class="cov8" title="1">{
+                if entry.IsOccupied </span><span class="cov0" title="0">{
+                        entries = append(entries, entry)
+                }</span>
+        }
+
+        <span class="cov8" title="1">data, err := json.Marshal(entries)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (h *HashTableCuckoo) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">var entries []CuckooEntry
+        if err := json.Unmarshal(data, &amp;entries); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">h.capacity = len(entries) * 2
+        if h.capacity &lt; 16 </span><span class="cov8" title="1">{
+                h.capacity = 16
+        }</span>
+        <span class="cov8" title="1">h.table1 = make([]CuckooEntry, h.capacity)
+        h.table2 = make([]CuckooEntry, h.capacity)
+        h.count = 0
+
+        for _, entry := range entries </span><span class="cov8" title="1">{
+                h.Insert(entry.Key, entry.Value)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+type DoubleHashEntry struct {
+        Key        string `json:"key"`
+        Value      string `json:"value"`
+        IsOccupied bool   `json:"is_occupied"`
+        IsDeleted  bool   `json:"is_deleted"`
+}
+
+type HashTableDouble struct {
+        table    []DoubleHashEntry
+        capacity int
+        count    int
+}
+
+func NewHashTableDouble(initialCapacity int) *HashTableDouble <span class="cov8" title="1">{
+        if initialCapacity &lt;= 0 </span><span class="cov8" title="1">{
+                initialCapacity = 16
+        }</span>
+        <span class="cov8" title="1">return &amp;HashTableDouble{
+                table:    make([]DoubleHashEntry, initialCapacity),
+                capacity: initialCapacity,
+                count:    0,
+        }</span>
+}
+
+func (h *HashTableDouble) hash1(key string) int <span class="cov8" title="1">{
+        var hash uint32 = 5381
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                hash = ((hash &lt;&lt; 5) + hash) + uint32(key[i])
+        }</span>
+        <span class="cov8" title="1">return int(hash % uint32(h.capacity))</span>
+}
+
+func (h *HashTableDouble) hash2(key string) int <span class="cov8" title="1">{
+        var hash uint32 = 0
+        for i := 0; i &lt; len(key); i++ </span><span class="cov8" title="1">{
+                hash = uint32(key[i]) + (hash &lt;&lt; 6) + (hash &lt;&lt; 16) - hash
+        }</span>
+        <span class="cov8" title="1">step := int(hash % uint32(h.capacity))
+        if step%2 == 0 </span><span class="cov8" title="1">{
+                step++
+        }</span>
+        <span class="cov8" title="1">return step</span>
+}
+
+func (h *HashTableDouble) resize() <span class="cov8" title="1">{
+        oldTable := h.table
+        h.capacity *= 2
+        h.table = make([]DoubleHashEntry, h.capacity)
+        h.count = 0
+
+        for _, entry := range oldTable </span><span class="cov8" title="1">{
+                if entry.IsOccupied &amp;&amp; !entry.IsDeleted </span><span class="cov8" title="1">{
+                        h.Insert(entry.Key, entry.Value)
+                }</span>
+        }
+}
+
+func (h *HashTableDouble) Insert(key, value string) <span class="cov8" title="1">{
+        if float64(h.count) &gt;= float64(h.capacity)*0.7 </span><span class="cov8" title="1">{
+                h.resize()
+        }</span>
+
+        <span class="cov8" title="1">index := h.hash1(key)
+        step := h.hash2(key)
+        firstDeleted := -1
+
+        for i := 0; i &lt; h.capacity; i++ </span><span class="cov8" title="1">{
+                if !h.table[index].IsOccupied </span><span class="cov8" title="1">{
+                        if firstDeleted != -1 </span><span class="cov8" title="1">{
+                                index = firstDeleted
+                        }</span>
+                        <span class="cov8" title="1">h.table[index] = DoubleHashEntry{Key: key, Value: value, IsOccupied: true, IsDeleted: false}
+                        h.count++
+                        return</span>
+                }
+                <span class="cov8" title="1">if h.table[index].Key == key &amp;&amp; !h.table[index].IsDeleted </span><span class="cov8" title="1">{
+                        h.table[index].Value = value
+                        return
+                }</span>
+                <span class="cov8" title="1">if h.table[index].IsDeleted &amp;&amp; firstDeleted == -1 </span><span class="cov8" title="1">{
+                        firstDeleted = index
+                }</span>
+                <span class="cov8" title="1">index = (index + step) % h.capacity</span>
+        }
+}
+
+func (h *HashTableDouble) Get(key string) (string, bool) <span class="cov8" title="1">{
+        index := h.hash1(key)
+        step := h.hash2(key)
+
+        for i := 0; i &lt; h.capacity; i++ </span><span class="cov8" title="1">{
+                if !h.table[index].IsOccupied </span><span class="cov8" title="1">{
+                        break</span>
+                }
+                <span class="cov8" title="1">if h.table[index].Key == key &amp;&amp; !h.table[index].IsDeleted </span><span class="cov8" title="1">{
+                        return h.table[index].Value, true
+                }</span>
+                <span class="cov8" title="1">index = (index + step) % h.capacity</span>
+        }
+        <span class="cov8" title="1">return "", false</span>
+}
+
+func (h *HashTableDouble) Remove(key string) <span class="cov8" title="1">{
+        index := h.hash1(key)
+        step := h.hash2(key)
+
+        for i := 0; i &lt; h.capacity; i++ </span><span class="cov8" title="1">{
+                if !h.table[index].IsOccupied </span><span class="cov8" title="1">{
+                        return
+                }</span>
+                <span class="cov8" title="1">if h.table[index].Key == key &amp;&amp; !h.table[index].IsDeleted </span><span class="cov8" title="1">{
+                        h.table[index].IsDeleted = true
+                        h.count--
+                        return
+                }</span>
+                <span class="cov8" title="1">index = (index + step) % h.capacity</span>
+        }
+}
+
+func (h *HashTableDouble) Size() int <span class="cov8" title="1">{
+        return h.count
+}</span>
+
+func (h *HashTableDouble) Serialize(filename string) error <span class="cov8" title="1">{
+        entries := make([]DoubleHashEntry, 0, h.count)
+        for _, entry := range h.table </span><span class="cov8" title="1">{
+                if entry.IsOccupied &amp;&amp; !entry.IsDeleted </span><span class="cov8" title="1">{
+                        entries = append(entries, entry)
+                }</span>
+        }
+        <span class="cov8" title="1">data, err := json.Marshal(entries)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (h *HashTableDouble) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">var entries []DoubleHashEntry
+        if err := json.Unmarshal(data, &amp;entries); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">h.capacity = len(entries) * 2
+        if h.capacity &lt; 16 </span><span class="cov8" title="1">{
+                h.capacity = 16
+        }</span>
+        <span class="cov8" title="1">h.table = make([]DoubleHashEntry, h.capacity)
+        h.count = 0
+
+        for _, entry := range entries </span><span class="cov8" title="1">{
+                h.Insert(entry.Key, entry.Value)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package datastructures
+
+import (
+        "container/list"
+        "errors"
+)
+
+type LRUCache struct {
+        capacity int
+        cache    map[string]*list.Element
+        list     *list.List
+}
+
+type entry struct {
+        key   string
+        value string
+}
+
+func NewLRUCache(capacity int) *LRUCache <span class="cov8" title="1">{
+        return &amp;LRUCache{
+                capacity: capacity,
+                cache:    make(map[string]*list.Element),
+                list:     list.New(),
+        }
+}</span>
+
+func (c *LRUCache) Get(key string) (string, error) <span class="cov8" title="1">{
+        if elem, ok := c.cache[key]; ok </span><span class="cov8" title="1">{
+                c.list.MoveToFront(elem)
+                return elem.Value.(*entry).value, nil
+        }</span>
+        <span class="cov8" title="1">return "", errors.New("key not found")</span>
+}
+
+func (c *LRUCache) Put(key string, value string) <span class="cov8" title="1">{
+        if elem, ok := c.cache[key]; ok </span><span class="cov8" title="1">{
+                c.list.MoveToFront(elem)
+                elem.Value.(*entry).value = value
+                return
+        }</span>
+
+        <span class="cov8" title="1">if c.list.Len() &gt;= c.capacity </span><span class="cov8" title="1">{
+                oldest := c.list.Back()
+                if oldest != nil </span><span class="cov8" title="1">{
+                        c.list.Remove(oldest)
+                        delete(c.cache, oldest.Value.(*entry).key)
+                }</span>
+        }
+
+        <span class="cov8" title="1">elem := c.list.PushFront(&amp;entry{key, value})
+        c.cache[key] = elem</span>
+}
+
+func (c *LRUCache) Size() int <span class="cov8" title="1">{
+        return c.list.Len()
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "errors"
+        "os"
+)
+
+type Queue struct {
+        elements []string
+}
+
+func NewQueue() *Queue <span class="cov8" title="1">{
+        return &amp;Queue{
+                elements: make([]string, 0),
+        }
+}</span>
+
+func (q *Queue) Push(value string) <span class="cov8" title="1">{
+        q.elements = append(q.elements, value)
+}</span>
+
+func (q *Queue) Pop() <span class="cov8" title="1">{
+        if len(q.elements) &gt; 0 </span><span class="cov8" title="1">{
+                q.elements = q.elements[1:]
+        }</span>
+}
+
+func (q *Queue) Front() (string, error) <span class="cov8" title="1">{
+        if len(q.elements) == 0 </span><span class="cov8" title="1">{
+                return "", errors.New("queue is empty")
+        }</span>
+        <span class="cov8" title="1">return q.elements[0], nil</span>
+}
+
+func (q *Queue) Size() int <span class="cov8" title="1">{
+        return len(q.elements)
+}</span>
+
+func (q *Queue) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(q.elements)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (q *Queue) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return json.Unmarshal(data, &amp;q.elements)</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+// Set implementation using a map to achieve O(1) average time complexity
+// for add, remove, and check operations.
+type Set struct {
+        data map[string]struct{}
+}
+
+func NewSet() *Set <span class="cov8" title="1">{
+        return &amp;Set{
+                data: make(map[string]struct{}),
+        }
+}</span>
+
+// SETADD adds an element to the set
+func (s *Set) SETADD(value string) <span class="cov8" title="1">{
+        s.data[value] = struct{}{}
+}</span>
+
+// SETDEL removes an element from the set
+func (s *Set) SETDEL(value string) <span class="cov8" title="1">{
+        delete(s.data, value)
+}</span>
+
+// SET_AT checks if an element is in the set
+func (s *Set) SET_AT(value string) bool <span class="cov8" title="1">{
+        _, exists := s.data[value]
+        return exists
+}</span>
+
+func (s *Set) Size() int <span class="cov8" title="1">{
+        return len(s.data)
+}</span>
+
+func (s *Set) Serialize(filename string) error <span class="cov8" title="1">{
+        // Convert map keys to a slice for serialization
+        elements := make([]string, 0, len(s.data))
+        for k := range s.data </span><span class="cov8" title="1">{
+                elements = append(elements, k)
+        }</span>
+
+        <span class="cov8" title="1">data, err := json.Marshal(elements)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (s *Set) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">var elements []string
+        err = json.Unmarshal(data, &amp;elements)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        // Rebuild the map
+        <span class="cov8" title="1">s.data = make(map[string]struct{})
+        for _, v := range elements </span><span class="cov8" title="1">{
+                s.SETADD(v)
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "os"
+)
+
+type SNode struct {
+        Data string `json:"data"`
+        Next *SNode `json:"next"`
+}
+
+type SinglyLinkedList struct {
+        Head  *SNode `json:"head"`
+        count int
+}
+
+func NewSinglyLinkedList() *SinglyLinkedList <span class="cov8" title="1">{
+        return &amp;SinglyLinkedList{}
+}</span>
+
+func (l *SinglyLinkedList) PushBack(value string) <span class="cov8" title="1">{
+        newNode := &amp;SNode{Data: value}
+        if l.Head == nil </span><span class="cov8" title="1">{
+                l.Head = newNode
+        }</span> else<span class="cov8" title="1"> {
+                current := l.Head
+                for current.Next != nil </span><span class="cov0" title="0">{
+                        current = current.Next
+                }</span>
+                <span class="cov8" title="1">current.Next = newNode</span>
+        }
+        <span class="cov8" title="1">l.count++</span>
+}
+
+func (l *SinglyLinkedList) Search(value string) bool <span class="cov8" title="1">{
+        current := l.Head
+        for current != nil </span><span class="cov8" title="1">{
+                if current.Data == value </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+                <span class="cov8" title="1">current = current.Next</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func (l *SinglyLinkedList) Size() int <span class="cov8" title="1">{
+        return l.count
+}</span>
+
+func (l *SinglyLinkedList) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(l.Head)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (l *SinglyLinkedList) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">err = json.Unmarshal(data, &amp;l.Head)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+
+        // Recalculate count
+        <span class="cov8" title="1">l.count = 0
+        current := l.Head
+        for current != nil </span><span class="cov8" title="1">{
+                l.count++
+                current = current.Next
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package datastructures
+
+import (
+        "encoding/json"
+        "errors"
+        "os"
+)
+
+type Stack struct {
+        elements []string
+}
+
+func NewStack() *Stack <span class="cov8" title="1">{
+        return &amp;Stack{
+                elements: make([]string, 0),
+        }
+}</span>
+
+func (s *Stack) Push(value string) <span class="cov8" title="1">{
+        s.elements = append(s.elements, value)
+}</span>
+
+func (s *Stack) Pop() <span class="cov8" title="1">{
+        if len(s.elements) &gt; 0 </span><span class="cov8" title="1">{
+                s.elements = s.elements[:len(s.elements)-1]
+        }</span>
+}
+
+func (s *Stack) Top() (string, error) <span class="cov8" title="1">{
+        if len(s.elements) == 0 </span><span class="cov8" title="1">{
+                return "", errors.New("stack is empty")
+        }</span>
+        <span class="cov8" title="1">return s.elements[len(s.elements)-1], nil</span>
+}
+
+func (s *Stack) Size() int <span class="cov8" title="1">{
+        return len(s.elements)
+}</span>
+
+func (s *Stack) Serialize(filename string) error <span class="cov8" title="1">{
+        data, err := json.Marshal(s.elements)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return os.WriteFile(filename, data, 0644)</span>
+}
+
+func (s *Stack) Deserialize(filename string) error <span class="cov8" title="1">{
+        data, err := os.ReadFile(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return json.Unmarshal(data, &amp;s.elements)</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
